@@ -1,1593 +1,1755 @@
 <!DOCTYPE html>
-
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>حاسبة السكري النوع الأول</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Bootstrap 5 RTL -->
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
 
   <!-- Font Awesome 6 -->
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 
   <style>
-    /* ============================================================
-       CSS VARIABLES & THEME
-    ============================================================ */
     :root {
-      --primary:       #0e7490;
-      --primary-light: #e0f2fe;
-      --primary-dark:  #0a5a6e;
-      --accent:        #06b6d4;
-      --accent2:       #10b981;
-      --danger:        #ef4444;
-      --warning:       #f59e0b;
-      --bg:            #f0f9ff;
-      --surface:       #ffffff;
-      --surface2:      #f8fafc;
-      --border:        #e2e8f0;
-      --text:          #0f172a;
-      --text-muted:    #64748b;
-      --shadow:        0 4px 24px rgba(14,116,144,.10);
-      --shadow-hover:  0 12px 36px rgba(14,116,144,.18);
-      --radius:        16px;
-      --radius-sm:     10px;
-      --transition:    .28s cubic-bezier(.4,0,.2,1);
+      --bg-main: #f5f8fc;
+      --bg-soft: #eef4ff;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --primary: #2f6fed;
+      --primary-soft: #dbe8ff;
+      --success-soft: #dcfce7;
+      --warning-soft: #fff4d6;
+      --danger-soft: #fee2e2;
+      --border-soft: rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 10px 25px rgba(31, 41, 55, 0.07);
+      --shadow-lg: 0 18px 40px rgba(31, 41, 55, 0.13);
+      --hero-grad: linear-gradient(135deg, #edf4ff 0%, #f7fbff 45%, #eef7f4 100%);
     }
 
-    [data-theme="dark"] {
-      --primary:       #22d3ee;
-      --primary-light: #164e63;
-      --primary-dark:  #67e8f9;
-      --accent:        #06b6d4;
-      --accent2:       #34d399;
-      --danger:        #f87171;
-      --warning:       #fbbf24;
-      --bg:            #0b1120;
-      --surface:       #131e2e;
-      --surface2:      #1a2744;
-      --border:        #1e3a5f;
-      --text:          #e2e8f0;
-      --text-muted:    #94a3b8;
-      --shadow:        0 4px 24px rgba(0,0,0,.35);
-      --shadow-hover:  0 12px 36px rgba(0,0,0,.5);
+    body.dark-mode {
+      --bg-main: #0f172a;
+      --bg-soft: #111c33;
+      --card-bg: #162033;
+      --text-main: #e5eefc;
+      --text-muted: #97a6ba;
+      --primary: #78a6ff;
+      --primary-soft: rgba(120, 166, 255, 0.15);
+      --success-soft: rgba(34, 197, 94, 0.12);
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 10px 25px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --hero-grad: linear-gradient(135deg, #0f172a 0%, #13223a 50%, #11273a 100%);
     }
 
-    /* ============================================================
-       BASE
-    ============================================================ */
-    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: 'Tajawal', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      transition: background var(--transition), color var(--transition);
+      background: var(--bg-main);
+      color: var(--text-main);
+      transition: background .3s ease, color .3s ease;
+    }
+
+    .app-shell {
       min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(47,111,237,0.10), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(16,185,129,0.08), transparent 20%);
     }
 
-    /* ============================================================
-       HEADER
-    ============================================================ */
-    .site-header {
-      background: linear-gradient(135deg, var(--primary) 0%, #0284c7 50%, var(--accent) 100%);
-      padding: 40px 0 60px;
+    .hero-card {
+      background: var(--hero-grad);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
       position: relative;
-      overflow: hidden;
-    }
-    .site-header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
-    .site-header .hero-icon {
-      font-size: 5rem;
-      opacity: .15;
-      position: absolute;
-      left: -20px;
-      top: -10px;
-    }
-    .site-header h1 {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 0 2px 8px rgba(0,0,0,.2);
-    }
-    .site-header p.lead { color: rgba(255,255,255,.88); font-size: 1.05rem; }
-
-    /* Nav pills */
-    .nav-pills-custom {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 20px;
-    }
-    .nav-pills-custom a {
-      background: rgba(255,255,255,.18);
-      color: #fff;
-      border: 1.5px solid rgba(255,255,255,.3);
-      border-radius: 50px;
-      padding: 6px 18px;
-      font-size: .88rem;
-      font-family: 'Tajawal', sans-serif;
-      text-decoration: none;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .nav-pills-custom a:hover {
-      background: rgba(255,255,255,.35);
-      transform: translateY(-2px);
     }
 
-    /* Toolbar buttons */
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      position: absolute;
-      top: 18px;
-      left: 20px;
-    }
-    .btn-toolbar-icon {
-      background: rgba(255,255,255,.18);
-      border: 1.5px solid rgba(255,255,255,.3);
-      color: #fff;
-      border-radius: 10px;
-      width: 42px; height: 42px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      transition: var(--transition);
-      font-size: 1rem;
-    }
-    .btn-toolbar-icon:hover { background: rgba(255,255,255,.35); transform: scale(1.08); }
-
-    /* ============================================================
-       MAIN LAYOUT
-    ============================================================ */
-    .main-wrapper {
-      max-width: 1200px;
-      margin: -30px auto 60px;
-      padding: 0 16px;
-    }
-
-    /* ============================================================
-       KPI CARDS
-    ============================================================ */
-    .kpi-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      transition: transform var(--transition), box-shadow var(--transition);
-      position: relative;
-      overflow: hidden;
-      padding: 22px 20px;
-      border: 1.5px solid var(--border);
-    }
-    .kpi-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-hover);
-    }
-    .bg-icon-float {
-      position: absolute;
-      left: -8px;
-      bottom: -8px;
-      font-size: 5rem;
-      opacity: .07;
-      transition: transform var(--transition), opacity var(--transition);
-      pointer-events: none;
-      line-height: 1;
-    }
-    .kpi-card:hover .bg-icon-float {
-      transform: scale(1.18) rotate(-6deg);
-      opacity: .12;
-    }
-    .kpi-label {
-      font-size: .78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-    }
-    .kpi-value {
-      font-size: 1.9rem;
-      font-weight: 900;
-      color: var(--primary);
-      line-height: 1.1;
-    }
-    .kpi-unit { font-size: .78rem; color: var(--text-muted); font-weight: 500; }
-    .kpi-icon-top {
-      width: 40px; height: 40px;
-      border-radius: 11px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-      margin-bottom: 10px;
-    }
-
-    /* ============================================================
-       SECTION CARDS
-    ============================================================ */
-    .section-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1.5px solid var(--border);
-      margin-bottom: 24px;
-      transition: box-shadow var(--transition);
-      overflow: hidden;
-    }
-    .section-card:hover { box-shadow: var(--shadow-hover); }
-
-    .section-header {
-      padding: 20px 24px;
-      border-bottom: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--surface2);
-    }
-    .section-header .icon-wrap {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-    .section-header h2 { font-size: 1.15rem; font-weight: 800; margin: 0; color: var(--text); }
-    .section-header p { font-size: .8rem; color: var(--text-muted); margin: 2px 0 0; }
-    .section-body { padding: 24px; }
-
-    /* ============================================================
-       FORM ELEMENTS
-    ============================================================ */
-    .form-control, .form-select {
-      background: var(--surface2);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      font-family: 'Tajawal', sans-serif;
-      transition: border-color var(--transition), box-shadow var(--transition);
-      padding: 10px 14px;
-    }
-    .form-control:focus, .form-select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(14,116,144,.15);
-      background: var(--surface);
-      outline: none;
-      color: var(--text);
-    }
-    .form-label { font-weight: 600; font-size: .88rem; color: var(--text); margin-bottom: 6px; }
-    .form-text { color: var(--text-muted); font-size: .78rem; }
-    .input-group-text {
-      background: var(--surface2) !important;
-      color: var(--text-muted) !important;
-      border: 1.5px solid var(--border) !important;
-      font-family: 'Tajawal', sans-serif;
-      font-size: .82rem;
-    }
-
-    /* ============================================================
-       BUTTONS
-    ============================================================ */
-    .btn {
-      font-family: 'Tajawal', sans-serif;
-      font-weight: 700;
-      border-radius: var(--radius-sm);
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      border: none; color: #fff;
-    }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(14,116,144,.3);
-      color: #fff;
-    }
-    .btn-outline-primary { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
-    .btn-outline-primary:hover { background: var(--primary-light); color: var(--primary); transform: translateY(-1px); }
-    .btn-outline-danger  { border: 2px solid var(--danger); color: var(--danger); background: transparent; }
-    .btn-outline-danger:hover  { background: #fef2f2; color: var(--danger); transform: translateY(-1px); }
-    .btn-success-custom {
-      background: linear-gradient(135deg, #059669, #10b981);
-      border: none; color: #fff;
-    }
-    .btn-success-custom:hover {
-      background: linear-gradient(135deg, #047857, #059669);
-      transform: translateY(-1px); color: #fff;
-      box-shadow: 0 4px 16px rgba(16,185,129,.3);
-    }
-
-    /* ============================================================
-       RESULT BOX
-    ============================================================ */
-    .result-box {
-      background: linear-gradient(135deg, var(--primary-light), #e0f7fa);
-      border: 2px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-top: 16px;
-      animation: slideIn .3s ease;
-    }
-    [data-theme="dark"] .result-box { background: linear-gradient(135deg, #164e63, #1e3a5f); }
-    .result-title { font-size: .78rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .5px; }
-    .result-value { font-size: 2.4rem; font-weight: 900; color: var(--primary); line-height: 1; }
-    .result-unit  { font-size: .85rem; color: var(--text-muted); }
-
-    .steps-list {
-      background: var(--surface2);
-      border-radius: var(--radius-sm);
-      padding: 14px 18px;
-      margin-top: 12px;
-      border: 1px solid var(--border);
-    }
-    .steps-list li { font-size: .85rem; color: var(--text-muted); padding: 3px 0; }
-    .steps-list li span { color: var(--primary); font-weight: 700; }
-
-    /* ============================================================
-       FOOD GRID
-    ============================================================ */
-    .food-grid {
+    .hero-icon {
+      width: 72px;
+      height: 72px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 12px;
-    }
-    .food-item {
-      background: var(--surface2);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px 12px;
-      text-align: center;
-      transition: var(--transition);
-      cursor: pointer;
-    }
-    .food-item:hover {
-      border-color: var(--primary);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(14,116,144,.12);
-    }
-    .food-item .food-name  { font-weight: 700; font-size: .9rem; color: var(--text); margin-bottom: 3px; }
-    .food-item .food-qty   { font-size: .72rem; color: var(--text-muted); margin-bottom: 4px; }
-    .food-item .food-carbs { font-size: 1.2rem; font-weight: 900; color: var(--primary); margin: 6px 0 8px; }
-    .food-item .food-carbs span { font-size: .68rem; font-weight: 500; color: var(--text-muted); }
-    .food-category-badge {
-      font-size: .65rem;
-      padding: 2px 8px;
-      border-radius: 50px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: inline-block;
-    }
-
-    /* ============================================================
-       MEAL BASKET
-    ============================================================ */
-    .meal-basket {
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border: 2px solid var(--accent2);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-top: 16px;
-    }
-    [data-theme="dark"] .meal-basket { background: linear-gradient(135deg, #064e3b, #065f46); }
-    .basket-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(16,185,129,.2);
-      font-size: .88rem;
-    }
-    .basket-item:last-of-type { border-bottom: none; }
-
-    /* ============================================================
-       TABLE
-    ============================================================ */
-    .custom-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .88rem; }
-    .custom-table th {
-      background: var(--primary-light);
+      place-items: center;
+      border-radius: 20px;
+      background: rgba(255,255,255,.65);
+      font-size: 1.8rem;
       color: var(--primary);
-      font-weight: 700;
-      padding: 12px 14px;
-      text-align: right;
+      box-shadow: 0 8px 18px rgba(47,111,237,.12);
+      backdrop-filter: blur(6px);
     }
-    [data-theme="dark"] .custom-table th { background: #164e63; }
-    .custom-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
-    .custom-table tr:hover td { background: var(--surface2); }
-    .custom-table th:first-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
-    .custom-table th:last-child  { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 
-    /* ============================================================
-       ALERTS
-    ============================================================ */
-    .custom-alert {
-      border-radius: var(--radius-sm);
-      padding: 14px 18px;
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: .3s ease;
+    }
+
+    .section-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 14px;
+      min-height: 48px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      box-shadow: 0 0 0 .2rem rgba(47,111,237,.15);
+      border-color: rgba(47,111,237,.45);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+    }
+
+    .btn {
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
       border: none;
-      font-size: .9rem;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      margin-bottom: 12px;
-    }
-    .custom-alert .alert-icon { font-size: 1.2rem; margin-top: 1px; flex-shrink: 0; }
-    .custom-alert-warning { background: #fffbeb; color: #92400e; }
-    .custom-alert-danger  { background: #fef2f2; color: #991b1b; }
-    .custom-alert-info    { background: #eff6ff; color: #1e40af; }
-    .custom-alert-success { background: #f0fdf4; color: #166534; }
-    [data-theme="dark"] .custom-alert-warning { background: #451a03; color: #fde68a; }
-    [data-theme="dark"] .custom-alert-danger  { background: #450a0a; color: #fca5a5; }
-    [data-theme="dark"] .custom-alert-info    { background: #1e3a5f; color: #93c5fd; }
-    [data-theme="dark"] .custom-alert-success { background: #052e16; color: #86efac; }
-
-    /* ============================================================
-       MISC
-    ============================================================ */
-    .badge-carbs {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      border-radius: 6px;
-      padding: 3px 10px;
-      font-size: .82rem;
-    }
-    .divider { height: 1px; background: var(--border); margin: 20px 0; }
-    .text-primary-custom { color: var(--primary) !important; }
-    .section-anchor { scroll-margin-top: 20px; }
-
-    /* Saved meal card */
-    .saved-meal-card {
-      background: var(--surface2);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      transition: var(--transition);
-    }
-    .saved-meal-card:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(14,116,144,.1); }
-
-    /* Filter pills */
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .filter-pill {
-      background: var(--surface2);
-      border: 1.5px solid var(--border);
-      border-radius: 50px;
-      padding: 5px 16px;
-      font-size: .82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-      color: var(--text-muted);
-      font-family: 'Tajawal', sans-serif;
-    }
-    .filter-pill:hover, .filter-pill.active {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
     }
 
-    /* Scroll to top */
-    #scrollTop {
-      position: fixed;
-      bottom: 28px;
-      left: 28px;
-      width: 48px; height: 48px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      border: none;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(14,116,144,.3);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      transition: var(--transition);
-      z-index: 999;
-    }
-    #scrollTop:hover { transform: scale(1.1) translateY(-2px); }
-    #scrollTop.show  { display: flex; }
-
-    /* Footer */
-    .site-footer {
-      background: var(--surface);
-      border-top: 1.5px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: .85rem;
-    }
-    .site-footer strong { color: var(--primary); }
-
-    /* Animations */
-    @keyframes slideIn {
-      from { opacity:0; transform: translateY(10px); }
-      to   { opacity:1; transform: translateY(0); }
-    }
-    .animate-in { animation: slideIn .4s ease forwards; }
-
-    /* Toast */
-    .toast-msg {
-      position: fixed;
-      bottom: 80px;
-      left: 50%;
-      transform: translateX(-50%);
+    .btn-soft:hover {
       background: var(--primary);
       color: #fff;
-      padding: 12px 24px;
-      border-radius: 50px;
-      font-family: 'Tajawal', sans-serif;
-      font-weight: 700;
-      font-size: .9rem;
-      z-index: 9999;
-      box-shadow: 0 4px 16px rgba(0,0,0,.2);
-      animation: slideIn .3s ease;
-      white-space: nowrap;
     }
 
-    @media (max-width: 576px) {
-      .food-grid  { grid-template-columns: repeat(2, 1fr); }
-      .kpi-value  { font-size: 1.4rem; }
-      .section-body { padding: 16px; }
+    .nav-pills-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      padding-bottom: .4rem;
+      scrollbar-width: thin;
+    }
+
+    .nav-pills-scroll .nav-link {
+      border-radius: 999px;
+      color: var(--text-main);
+      background: transparent;
+      border: 1px solid transparent;
+      font-weight: 700;
+      padding: .8rem 1rem;
+      margin-left: .35rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .nav-pills-scroll .nav-link.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(47,111,237,.22);
+    }
+
+    .nav-pills-scroll .nav-link:not(.active):hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(47,111,237,.15);
+    }
+
+    .result-box {
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+      background: var(--bg-soft);
+      border: 1px dashed rgba(47,111,237,.25);
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .28s ease, box-shadow .28s ease;
+      position: relative;
+      overflow: hidden;
+      min-height: 130px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .bg-icon-float {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      font-size: 3.8rem;
+      opacity: .08;
+      pointer-events: none;
+      transition: transform .28s ease, opacity .28s ease;
+    }
+
+    .kpi-card:hover .bg-icon-float {
+      transform: translateY(-4px) scale(1.08);
+      opacity: .13;
+    }
+
+    .small-muted {
+      color: var(--text-muted);
+      font-size: .94rem;
+    }
+
+    .food-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: .25s ease;
+      height: 100%;
+    }
+
+    .food-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .badge-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(47,111,237,.10);
+    }
+
+    .summary-strip {
+      position: sticky;
+      top: 10px;
+      z-index: 1020;
+    }
+
+    .table thead th,
+    .table tbody td {
+      border-color: var(--border-soft);
+      color: var(--text-main);
+      background: transparent !important;
+    }
+
+    .tab-pane {
+      animation: fadeIn .25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-container {
+      z-index: 1080;
+    }
+
+    .theme-toggle,
+    .print-btn {
+      min-width: 48px;
+      min-height: 48px;
+    }
+
+    .floating-top-btn {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 1045;
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .helper-note {
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--card-bg);
+    }
+
+    .modal-content {
+      border-radius: 20px;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .form-check-input:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .alert {
+      border-radius: 16px;
+    }
+
+    .footer-note {
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 767.98px) {
+      .hero-card {
+        border-radius: 20px;
+      }
+
+      .section-card,
+      .kpi-card {
+        border-radius: 18px;
+      }
+
+      .hero-icon {
+        width: 62px;
+        height: 62px;
+      }
     }
   </style>
-
 </head>
 <body>
-
-  <!-- ============================================================
-       HEADER
-  ============================================================ -->
-
-  <header class="site-header">
-    <div class="toolbar">
-      <button class="btn-toolbar-icon" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">
-        <i class="fas fa-moon" id="themeIcon"></i>
-      </button>
-      <button class="btn-toolbar-icon" onclick="window.print()" title="طباعة / حفظ PDF">
-        <i class="fas fa-print"></i>
-      </button>
-    </div>
-
-```
-<div class="container position-relative">
-  <i class="fas fa-heartbeat hero-icon"></i>
-  <div class="row">
-    <div class="col-lg-9">
-      <div class="d-flex align-items-center gap-3 mb-3">
-        <div style="background:rgba(255,255,255,.2);border-radius:16px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;">
-          🩺
-        </div>
-        <div>
-          <h1 class="mb-1">حاسبة السكري النوع الأول</h1>
-          <p class="lead mb-0">أدوات مساعدة لحساب الجرعة التصحيحية والكربوهيدرات والوجبات</p>
-        </div>
-      </div>
-      <nav class="nav-pills-custom">
-        <a href="#settings"><i class="fas fa-cog"></i> الإعدادات</a>
-        <a href="#correction"><i class="fas fa-syringe"></i> الجرعة التصحيحية</a>
-        <a href="#carbratio"><i class="fas fa-calculator"></i> معدل الكارب</a>
-        <a href="#mealdose"><i class="fas fa-utensils"></i> جرعة الوجبة</a>
-        <a href="#commonfoods"><i class="fas fa-apple-alt"></i> الوجبات الشائعة</a>
-        <a href="#custommeal"><i class="fas fa-plus-circle"></i> وجبة مخصصة</a>
-        <a href="#alerts"><i class="fas fa-exclamation-triangle"></i> تنبيهات</a>
-      </nav>
-    </div>
-  </div>
-</div>
-```
-
-  </header>
-
-  <!-- ============================================================
-       MAIN CONTENT
-  ============================================================ -->
-
-  <main class="main-wrapper">
-
-```
-<!-- ===================== KPI ROW ========================= -->
-<div class="row g-3 mb-4">
-
-  <div class="col-6 col-md-4 col-lg-2">
-    <div class="kpi-card">
-      <div class="kpi-icon-top" style="background:#e0f2fe;color:#0e7490;"><i class="fas fa-tint"></i></div>
-      <div class="kpi-label">السكر الحالي</div>
-      <div class="kpi-value" id="kpi-bg">—</div>
-      <div class="kpi-unit" id="kpi-bg-unit">mg/dL</div>
-      <span class="bg-icon-float"><i class="fas fa-tint"></i></span>
-    </div>
-  </div>
-
-  <div class="col-6 col-md-4 col-lg-2">
-    <div class="kpi-card">
-      <div class="kpi-icon-top" style="background:#f0fdf4;color:#059669;"><i class="fas fa-bullseye"></i></div>
-      <div class="kpi-label">السكر المستهدف</div>
-      <div class="kpi-value" id="kpi-target" style="color:var(--accent2);">—</div>
-      <div class="kpi-unit" id="kpi-target-unit">mg/dL</div>
-      <span class="bg-icon-float"><i class="fas fa-bullseye"></i></span>
-    </div>
-  </div>
-
-  <div class="col-6 col-md-4 col-lg-2">
-    <div class="kpi-card">
-      <div class="kpi-icon-top" style="background:#fffbeb;color:#d97706;"><i class="fas fa-bread-slice"></i></div>
-      <div class="kpi-label">كربوهيدرات الوجبة</div>
-      <div class="kpi-value" id="kpi-carbs" style="color:var(--warning);">—</div>
-      <div class="kpi-unit">غرام</div>
-      <span class="bg-icon-float"><i class="fas fa-bread-slice"></i></span>
-    </div>
-  </div>
-
-  <div class="col-6 col-md-4 col-lg-2">
-    <div class="kpi-card">
-      <div class="kpi-icon-top" style="background:#fef2f2;color:#dc2626;"><i class="fas fa-syringe"></i></div>
-      <div class="kpi-label">جرعة التصحيح</div>
-      <div class="kpi-value" id="kpi-correction" style="color:var(--danger);">—</div>
-      <div class="kpi-unit">وحدة</div>
-      <span class="bg-icon-float"><i class="fas fa-syringe"></i></span>
-    </div>
-  </div>
-
-  <div class="col-6 col-md-4 col-lg-2">
-    <div class="kpi-card">
-      <div class="kpi-icon-top" style="background:#f0fdf4;color:#059669;"><i class="fas fa-utensils"></i></div>
-      <div class="kpi-label">جرعة الوجبة</div>
-      <div class="kpi-value" id="kpi-mealdose" style="color:var(--accent2);">—</div>
-      <div class="kpi-unit">وحدة</div>
-      <span class="bg-icon-float"><i class="fas fa-utensils"></i></span>
-    </div>
-  </div>
-
-  <div class="col-6 col-md-4 col-lg-2">
-    <div class="kpi-card">
-      <div class="kpi-icon-top" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-star-of-life"></i></div>
-      <div class="kpi-label">الجرعة النهائية</div>
-      <div class="kpi-value" id="kpi-total" style="color:#7c3aed;">—</div>
-      <div class="kpi-unit">وحدة</div>
-      <span class="bg-icon-float"><i class="fas fa-star-of-life"></i></span>
-    </div>
-  </div>
-
-</div>
-
-<!-- ===================== 1. إعدادات شخصية ========================= -->
-<div class="section-card section-anchor" id="settings">
-  <div class="section-header">
-    <div class="icon-wrap" style="background:#e0f2fe;color:#0e7490;"><i class="fas fa-sliders-h"></i></div>
-    <div>
-      <h2>الإعدادات الشخصية</h2>
-      <p>أدخل بياناتك حسب التوصية الطبية — تُحفظ تلقائياً</p>
-    </div>
-  </div>
-  <div class="section-body">
-    <div class="row g-3">
-
-      <div class="col-md-4">
-        <label class="form-label"><i class="fas fa-bullseye text-primary-custom me-1"></i> السكر المستهدف (Target BG)</label>
-        <div class="input-group">
-          <input type="number" class="form-control" id="targetBG" placeholder="100" min="50" max="250" />
-          <span class="input-group-text" id="unit-label-target">mg/dL</span>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <label class="form-label"><i class="fas fa-divide text-primary-custom me-1"></i> معامل التصحيح / ISF</label>
-        <div class="input-group">
-          <input type="number" class="form-control" id="isf" placeholder="50" min="1" />
-          <span class="input-group-text" id="unit-label-isf">mg/dL/u</span>
-        </div>
-        <div class="form-text">كم يخفض 1 وحدة من قيمة السكر</div>
-      </div>
-
-      <div class="col-md-4">
-        <label class="form-label"><i class="fas fa-cookie-bite text-primary-custom me-1"></i> معدل الكارب / ICR</label>
-        <div class="input-group">
-          <input type="number" class="form-control" id="icr" placeholder="10" min="1" />
-          <span class="input-group-text">غرام / وحدة</span>
-        </div>
-        <div class="form-text">كم غرام كارب تغطيها 1 وحدة إنسولين</div>
-      </div>
-
-      <div class="col-md-4">
-        <label class="form-label"><i class="fas fa-ruler text-primary-custom me-1"></i> وحدة القياس</label>
-        <select class="form-select" id="unit" onchange="updateUnitLabels()">
-          <option value="mgdl">mg/dL</option>
-          <option value="mmoll">mmol/L</option>
-        </select>
-      </div>
-
-      <div class="col-md-4">
-        <label class="form-label"><i class="fas fa-clock text-primary-custom me-1"></i> الإنسولين الفعال (IOB) — اختياري</label>
-        <div class="input-group">
-          <input type="number" class="form-control" id="iob" placeholder="0.0" min="0" step="0.1" />
-          <span class="input-group-text">وحدة</span>
-        </div>
-        <div class="form-text">اتركه فارغاً إن لم يكن متاحاً</div>
-      </div>
-
-    </div>
-    <div class="divider"></div>
-    <div class="d-flex gap-3 flex-wrap">
-      <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> حفظ الإعدادات</button>
-      <button class="btn btn-outline-danger" onclick="resetSettings()"><i class="fas fa-redo"></i> إعادة تعيين</button>
-    </div>
-    <div id="settings-msg" class="mt-3" style="display:none;"></div>
-  </div>
-</div>
-
-<!-- ===================== 2. الجرعة التصحيحية ========================= -->
-<div class="section-card section-anchor" id="correction">
-  <div class="section-header">
-    <div class="icon-wrap" style="background:#fef2f2;color:#dc2626;"><i class="fas fa-syringe"></i></div>
-    <div>
-      <h2>حاسبة الجرعة التصحيحية</h2>
-      <p>احسب جرعة تصحيح السكر المرتفع</p>
-    </div>
-  </div>
-  <div class="section-body">
-    <div class="row g-3">
-      <div class="col-md-3">
-        <label class="form-label"><i class="fas fa-tint text-primary-custom me-1"></i> السكر الحالي</label>
-        <div class="input-group">
-          <input type="number" class="form-control" id="currentBG" placeholder="200" min="0" oninput="calculateCorrectionDose();updateKPIs();" />
-          <span class="input-group-text" id="unit-label-cbg">mg/dL</span>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label"><i class="fas fa-bullseye text-primary-custom me-1"></i> السكر المستهدف</label>
-        <div class="input-group">
-          <input type="number" class="form-control" id="corrTargetBG" placeholder="100" min="0" oninput="calculateCorrectionDose();" />
-          <span class="input-group-text" id="unit-label-ctbg">mg/dL</span>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label"><i class="fas fa-divide text-primary-custom me-1"></i> معامل التصحيح (ISF)</label>
-        <div class="input-group">
-          <input type="number" class="form-control" id="corrISF" placeholder="50" min="1" oninput="calculateCorrectionDose();" />
-          <span class="input-group-text" id="unit-label-cisf">mg/dL/u</span>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label"><i class="fas fa-clock text-primary-custom me-1"></i> الإنسولين الفعال (IOB)</label>
-        <div class="input-group">
-          <input type="number" class="form-control" id="corrIOB" placeholder="0" min="0" step="0.1" oninput="calculateCorrectionDose();" />
-          <span class="input-group-text">وحدة</span>
-        </div>
-      </div>
-    </div>
-    <div class="mt-3 d-flex gap-3 flex-wrap">
-      <button class="btn btn-primary" onclick="calculateCorrectionDose()"><i class="fas fa-calculator"></i> احسب الجرعة</button>
-      <button class="btn btn-outline-primary" onclick="fillFromSettings('correction')"><i class="fas fa-download"></i> تحميل الإعدادات</button>
-    </div>
-    <div id="correctionResult" style="display:none;" class="mt-3"></div>
-  </div>
-</div>
-
-<!-- ===================== 3. معدل الكارب ========================= -->
-<div class="section-card section-anchor" id="carbratio">
-  <div class="section-header">
-    <div class="icon-wrap" style="background:#fffbeb;color:#d97706;"><i class="fas fa-calculator"></i></div>
-    <div>
-      <h2>حاسبة معدل الكارب (ICR)</h2>
-      <p>احسب كم غرام كربوهيدرات تغطيها كل وحدة</p>
-    </div>
-  </div>
-  <div class="section-body">
-    <div class="row g-3">
-      <div class="col-md-5">
-        <label class="form-label"><i class="fas fa-cookie-bite text-primary-custom me-1"></i> عدد الكربوهيدرات (غرام)</label>
-        <input type="number" class="form-control" id="carbsForRatio" placeholder="60" min="1" oninput="calculateCarbRatio();" />
-      </div>
-      <div class="col-md-5">
-        <label class="form-label"><i class="fas fa-syringe text-primary-custom me-1"></i> عدد وحدات الإنسولين المستخدمة</label>
-        <input type="number" class="form-control" id="unitsForRatio" placeholder="5" min="0.1" step="0.1" oninput="calculateCarbRatio();" />
-      </div>
-    </div>
-    <div class="mt-3">
-      <button class="btn btn-primary" onclick="calculateCarbRatio()"><i class="fas fa-calculator"></i> احسب معدل الكارب</button>
-    </div>
-    <div id="carbRatioResult" style="display:none;" class="mt-3"></div>
-  </div>
-</div>
-
-<!-- ===================== 4. جرعة الوجبة ========================= -->
-<div class="section-card section-anchor" id="mealdose">
-  <div class="section-header">
-    <div class="icon-wrap" style="background:#f0fdf4;color:#059669;"><i class="fas fa-utensils"></i></div>
-    <div>
-      <h2>حساب جرعة الوجبة الكاملة</h2>
-      <p>جرعة الوجبة + الجرعة التصحيحية = الجرعة النهائية</p>
-    </div>
-  </div>
-  <div class="section-body">
-    <div class="row g-3">
-      <div class="col-md-4">
-        <label class="form-label"><i class="fas fa-bread-slice text-primary-custom me-1"></i> إجمالي الكربوهيدرات (غرام)</label>
-        <input type="number" class="form-control" id="mealCarbs" placeholder="60" min="0" oninput="calculateMealDose();" />
-      </div>
-      <div class="col-md-4">
-        <label class="form-label"><i class="fas fa-divide text-primary-custom me-1"></i> معدل الكارب (ICR)</label>
-        <input type="number" class="form-control" id="mealICR" placeholder="10" min="1" oninput="calculateMealDose();" />
-      </div>
-      <div class="col-md-4">
-        <label class="form-label"><i class="fas fa-syringe text-primary-custom me-1"></i> الجرعة التصحيحية (اختياري)</label>
-        <input type="number" class="form-control" id="mealCorrection" placeholder="0" step="0.1" oninput="calculateMealDose();" />
-        <div class="form-text">يمكن جلبها تلقائياً من الحاسبة أعلاه</div>
-      </div>
-    </div>
-    <div class="mt-3 d-flex gap-3 flex-wrap">
-      <button class="btn btn-primary" onclick="calculateMealDose()"><i class="fas fa-calculator"></i> احسب الجرعة النهائية</button>
-      <button class="btn btn-outline-primary" onclick="fillFromSettings('meal')"><i class="fas fa-download"></i> تحميل ICR من الإعدادات</button>
-      <button class="btn btn-outline-primary" onclick="useLastCorrectionDose()"><i class="fas fa-link"></i> استخدام آخر جرعة تصحيحية</button>
-    </div>
-    <div id="mealDoseResult" style="display:none;" class="mt-3"></div>
-  </div>
-</div>
-
-<!-- ===================== 5. وجبات شائعة ========================= -->
-<div class="section-card section-anchor" id="commonfoods">
-  <div class="section-header">
-    <div class="icon-wrap" style="background:#fce7f3;color:#be185d;"><i class="fas fa-apple-alt"></i></div>
-    <div>
-      <h2>وجبات شائعة وكربوهيدراتها</h2>
-      <p>أضف للوجبة بنقرة واحدة — القيم تقريبية</p>
-    </div>
-  </div>
-  <div class="section-body">
-    <div class="filter-pills" id="foodFilterPills"></div>
-    <div class="food-grid" id="foodGrid"></div>
-
-    <!-- Meal basket -->
-    <div id="mealBasket" style="display:none;">
-      <div class="divider"></div>
-      <h5 class="fw-bold mb-3" style="color:var(--accent2);"><i class="fas fa-shopping-basket me-2"></i>سلة الوجبة</h5>
-      <div id="basketItems"></div>
-      <div class="meal-basket mt-2">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-          <div>
-            <div class="kpi-label">إجمالي الكربوهيدرات</div>
-            <div class="kpi-value" id="basketCarbs" style="font-size:1.6rem;">0 غرام</div>
-          </div>
-          <div>
-            <div class="kpi-label">الوحدات التقديرية</div>
-            <div class="kpi-value" id="basketUnits" style="font-size:1.6rem;color:var(--accent2);">—</div>
-          </div>
-          <div class="d-flex gap-2 flex-wrap">
-            <button class="btn btn-success-custom btn-sm" onclick="sendBasketToMeal()"><i class="fas fa-arrow-left"></i> إرسال لحاسبة الجرعة</button>
-            <button class="btn btn-outline-danger btn-sm" onclick="clearBasket()"><i class="fas fa-trash"></i> مسح السلة</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== 6. وجبة مخصصة ========================= -->
-<div class="section-card section-anchor" id="custommeal">
-  <div class="section-header">
-    <div class="icon-wrap" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-plus-circle"></i></div>
-    <div>
-      <h2>وجبة مخصصة</h2>
-      <p>أنشئ وجبتك الخاصة وأضف عناصرها يدوياً</p>
-    </div>
-  </div>
-  <div class="section-body">
-    <div class="row g-3 mb-3">
-      <div class="col-md-4">
-        <label class="form-label"><i class="fas fa-tag text-primary-custom me-1"></i> اسم العنصر</label>
-        <input type="text" class="form-control" id="customItemName" placeholder="مثال: أرز" />
-      </div>
-      <div class="col-md-3">
-        <label class="form-label"><i class="fas fa-weight text-primary-custom me-1"></i> الكمية</label>
-        <input type="text" class="form-control" id="customItemQty" placeholder="مثال: كوب" />
-      </div>
-      <div class="col-md-3">
-        <label class="form-label"><i class="fas fa-cookie-bite text-primary-custom me-1"></i> الكربوهيدرات (غرام)</label>
-        <input type="number" class="form-control" id="customItemCarbs" placeholder="45" min="0" />
-      </div>
-      <div class="col-md-2 d-flex align-items-end">
-        <button class="btn btn-primary w-100" onclick="addCustomMealItem()"><i class="fas fa-plus"></i> إضافة</button>
-      </div>
-    </div>
-
-    <div id="customMealTableWrapper" style="display:none;">
-      <div class="table-responsive">
-        <table class="custom-table mb-3">
-          <thead>
-            <tr><th>العنصر</th><th>الكمية</th><th>الكربوهيدرات</th><th></th></tr>
-          </thead>
-          <tbody id="customMealBody"></tbody>
-        </table>
-      </div>
-      <div class="result-box animate-in">
-        <div class="row text-center g-3">
-          <div class="col-4">
-            <div class="result-title">إجمالي الكربوهيدرات</div>
-            <div class="result-value" id="customTotalCarbs">0</div>
-            <div class="result-unit">غرام</div>
-          </div>
-          <div class="col-4">
-            <div class="result-title">معدل الكارب (ICR)</div>
-            <div class="result-value" id="customICRDisplay">—</div>
-            <div class="result-unit">غ/وحدة</div>
-          </div>
-          <div class="col-4">
-            <div class="result-title">الوحدات المقترحة</div>
-            <div class="result-value" id="customTotalUnits" style="color:var(--accent2);">—</div>
-            <div class="result-unit">وحدة إنسولين</div>
-          </div>
-        </div>
-      </div>
-      <div class="mt-3 d-flex gap-3 flex-wrap align-items-center">
-        <input type="text" class="form-control" id="mealSaveName" placeholder="اسم الوجبة المحفوظة..." style="max-width:260px;" />
-        <button class="btn btn-success-custom" onclick="saveMeal()"><i class="fas fa-bookmark"></i> حفظ الوجبة</button>
-        <button class="btn btn-outline-danger" onclick="clearCustomMeal()"><i class="fas fa-trash"></i> مسح الوجبة</button>
-      </div>
-    </div>
-
-    <div id="savedMealsSection" style="display:none;" class="mt-4">
-      <div class="divider"></div>
-      <h5 class="fw-bold mb-3" style="color:var(--primary);"><i class="fas fa-bookmark me-2"></i>الوجبات المحفوظة</h5>
-      <div id="savedMealsList"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== 7. تنبيهات مهمة ========================= -->
-<div class="section-card section-anchor" id="alerts">
-  <div class="section-header">
-    <div class="icon-wrap" style="background:#fff7ed;color:#c2410c;"><i class="fas fa-exclamation-triangle"></i></div>
-    <div>
-      <h2>تنبيهات مهمة</h2>
-      <p>يرجى قراءتها بعناية قبل استخدام الحاسبة</p>
-    </div>
-  </div>
-  <div class="section-body">
-    <div class="custom-alert custom-alert-danger">
-      <span class="alert-icon"><i class="fas fa-stethoscope"></i></span>
-      <div><strong>هذه الحاسبة أداة مساعدة تعليمية فقط</strong> — يجب اعتماد جميع الإعدادات والجرعات حسب توصية طبيبك أو مثقف السكري المعتمد. لا تستخدم هذه الأداة كبديل للرعاية الطبية.</div>
-    </div>
-    <div class="custom-alert custom-alert-warning">
-      <span class="alert-icon"><i class="fas fa-exclamation-circle"></i></span>
-      <div><strong>انخفاض السكر:</strong> في حال انخفاض مستوى السكر عن الحد الطبيعي، لا تستخدم الجرعة التصحيحية إطلاقاً. عالج الانخفاض أولاً واتبع الخطة العلاجية المعتمدة من طبيبك.</div>
-    </div>
-    <div class="custom-alert custom-alert-info">
-      <span class="alert-icon"><i class="fas fa-info-circle"></i></span>
-      <div><strong>القيم الغذائية تقريبية</strong> — قد تختلف حسب العلامة التجارية وطريقة التحضير والحجم الفعلي. استخدم قراءات دقيقة من ملصق المنتج عند الإمكان.</div>
-    </div>
-    <div class="custom-alert custom-alert-success">
-      <span class="alert-icon"><i class="fas fa-shield-alt"></i></span>
-      <div><strong>الإنسولين الفعال (IOB):</strong> مراعاته مهمة لتجنب تراكم الإنسولين وحدوث نقص سكر. تحقق من جهاز الضخ أو سجلات الجرعة الأخيرة لديك.</div>
-    </div>
-    <div class="custom-alert custom-alert-info">
-      <span class="alert-icon"><i class="fas fa-lock"></i></span>
-      <div><strong>الخصوصية:</strong> جميع بياناتك تُخزَّن محلياً على جهازك فقط ولا تُرسل لأي جهة خارجية.</div>
-    </div>
-  </div>
-</div>
-```
-
-  </main>
-
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-
-  <footer class="site-footer">
+  <div class="app-shell py-4">
     <div class="container">
-      <p class="mb-1">
-        <i class="fas fa-heart" style="color:var(--danger);"></i>
-        تم التطوير كـ <strong>أداة مساعدة تعليمية</strong> لمرضى السكري النوع الأول
-      </p>
-      <p class="mb-0" style="font-size:.78rem;">
-        <i class="fas fa-info-circle"></i>
-        المعلومات والحسابات المعروضة لا تُغني عن استشارة الطبيب أو المختص الصحي المعتمد
-      </p>
+
+      <!-- Header -->
+      <div class="hero-card p-4 p-lg-5 mb-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="hero-icon">
+                <i class="fa-solid fa-droplet"></i>
+              </div>
+              <div>
+                <h1 class="fw-bold mb-1">حاسبة السكري النوع الأول</h1>
+                <p class="mb-0 small-muted">أدوات مساعدة لحساب الجرعة التصحيحية والكربوهيدرات والوجبات بشكل منظم وواضح.</p>
+              </div>
+            </div>
+
+            <div class="alert alert-warning mb-0 d-flex align-items-start gap-2">
+              <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+              <div>
+                النتائج تقديرية وتعليمية فقط، ولا تغني عن تعليمات الطبيب أو مثقف السكري أو خطتك العلاجية الشخصية.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+              <button class="btn btn-soft theme-toggle" id="themeToggle" type="button" title="تبديل الثيم">
+                <i class="fa-solid fa-moon"></i>
+              </button>
+              <button class="btn btn-outline-primary print-btn" type="button" onclick="window.print()" title="طباعة / حفظ PDF">
+                <i class="fa-solid fa-print"></i>
+              </button>
+              <button class="btn btn-primary" type="button" onclick="document.getElementById('tabs-wrapper').scrollIntoView()">
+                <i class="fa-solid fa-calculator me-1"></i>
+                ابدأ الاستخدام
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary -->
+      <div class="summary-strip mb-4">
+        <div class="row g-3" id="kpiSummary">
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card p-3">
+              <div class="small-muted">السكر الحالي</div>
+              <div class="fs-4 fw-bold" id="kpiCurrentBg">--</div>
+              <div class="small-muted" id="kpiUnitLabel1">mg/dL</div>
+              <i class="fa-solid fa-gauge-high bg-icon-float"></i>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card p-3">
+              <div class="small-muted">السكر المستهدف</div>
+              <div class="fs-4 fw-bold" id="kpiTargetBg">--</div>
+              <div class="small-muted" id="kpiUnitLabel2">mg/dL</div>
+              <i class="fa-solid fa-bullseye bg-icon-float"></i>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card p-3">
+              <div class="small-muted">كربوهيدرات الوجبة</div>
+              <div class="fs-4 fw-bold" id="kpiMealCarbs">--</div>
+              <div class="small-muted">غرام</div>
+              <i class="fa-solid fa-bowl-food bg-icon-float"></i>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card p-3">
+              <div class="small-muted">جرعة التصحيح</div>
+              <div class="fs-4 fw-bold" id="kpiCorrectionDose">--</div>
+              <div class="small-muted">وحدة</div>
+              <i class="fa-solid fa-syringe bg-icon-float"></i>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card p-3">
+              <div class="small-muted">جرعة الوجبة</div>
+              <div class="fs-4 fw-bold" id="kpiMealDose">--</div>
+              <div class="small-muted">وحدة</div>
+              <i class="fa-solid fa-utensils bg-icon-float"></i>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl-2">
+            <div class="kpi-card p-3">
+              <div class="small-muted">الجرعة النهائية</div>
+              <div class="fs-4 fw-bold" id="kpiFinalDose">--</div>
+              <div class="small-muted">وحدة</div>
+              <i class="fa-solid fa-heart-pulse bg-icon-float"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div id="tabs-wrapper" class="section-card p-3 p-lg-4 mb-4">
+        <ul class="nav nav-pills nav-pills-scroll flex-nowrap mb-4" id="mainTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-settings" type="button" role="tab">
+              <i class="fa-solid fa-gear"></i> الإعدادات
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-correction" type="button" role="tab">
+              <i class="fa-solid fa-syringe"></i> الجرعة التصحيحية
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-carb-ratio" type="button" role="tab">
+              <i class="fa-solid fa-divide"></i> معدل الكارب
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-meal-dose" type="button" role="tab">
+              <i class="fa-solid fa-bowl-rice"></i> جرعة الوجبة
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-foods" type="button" role="tab">
+              <i class="fa-solid fa-apple-whole"></i> الوجبات الشائعة
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-custom-meal" type="button" role="tab">
+              <i class="fa-solid fa-pen-to-square"></i> وجبتي المخصصة
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-alerts" type="button" role="tab">
+              <i class="fa-solid fa-circle-info"></i> التنبيهات
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+
+          <!-- Settings -->
+          <div class="tab-pane fade show active" id="tab-settings" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="section-card p-4 h-100">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h3 class="h5 fw-bold mb-0">الإعدادات الشخصية</h3>
+                    <span class="badge badge-soft rounded-pill px-3 py-2">تُحفظ تلقائياً محلياً</span>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">السكر المستهدف</label>
+                      <input type="number" class="form-control" id="targetBg" placeholder="مثال: 120">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">معامل التصحيح / ISF</label>
+                      <input type="number" class="form-control" id="correctionFactor" placeholder="مثال: 50">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">معدل الكارب / ICR</label>
+                      <input type="number" class="form-control" id="carbRatioSetting" placeholder="مثال: 12">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">الإنسولين الفعّال الحالي (اختياري)</label>
+                      <input type="number" step="0.01" class="form-control" id="iobSetting" placeholder="مثال: 1.5">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">وحدة القياس</label>
+                      <select class="form-select" id="unitSetting">
+                        <option value="mg/dL">mg/dL</option>
+                        <option value="mmol/L">mmol/L</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button class="btn btn-primary" type="button" onclick="saveSettings()">
+                      <i class="fa-solid fa-floppy-disk me-1"></i>
+                      حفظ الإعدادات
+                    </button>
+                    <button class="btn btn-outline-secondary" type="button" onclick="resetSettings()">
+                      <i class="fa-solid fa-rotate-left me-1"></i>
+                      إعادة تعيين
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="section-card p-4 h-100">
+                  <h3 class="h5 fw-bold mb-3">ملخص الإعدادات الحالية</h3>
+                  <div class="row g-3">
+                    <div class="col-6">
+                      <div class="kpi-card p-3">
+                        <div class="small-muted">السكر المستهدف</div>
+                        <div class="fs-4 fw-bold" id="summaryTargetBg">--</div>
+                        <div class="small-muted" id="summaryTargetUnit">mg/dL</div>
+                        <i class="fa-solid fa-bullseye bg-icon-float"></i>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="kpi-card p-3">
+                        <div class="small-muted">معامل التصحيح</div>
+                        <div class="fs-4 fw-bold" id="summaryCorrectionFactor">--</div>
+                        <div class="small-muted">ISF</div>
+                        <i class="fa-solid fa-gauge bg-icon-float"></i>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="kpi-card p-3">
+                        <div class="small-muted">معدل الكارب</div>
+                        <div class="fs-4 fw-bold" id="summaryCarbRatio">--</div>
+                        <div class="small-muted">غرام / وحدة</div>
+                        <i class="fa-solid fa-wheat-awn bg-icon-float"></i>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="kpi-card p-3">
+                        <div class="small-muted">الإنسولين الفعّال</div>
+                        <div class="fs-4 fw-bold" id="summaryIob">--</div>
+                        <div class="small-muted">وحدة</div>
+                        <i class="fa-solid fa-syringe bg-icon-float"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="helper-note p-3 mt-3 small-muted">
+                    يفضّل إدخال القيم بحسب الخطة العلاجية الخاصة بك. يمكنك تعديلها في أي وقت وسيتم تحديث الحاسبات تلقائياً.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Correction -->
+          <div class="tab-pane fade" id="tab-correction" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="section-card p-4 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h5 fw-bold mb-0">حساب الجرعة التصحيحية</h3>
+                    <span class="badge badge-soft rounded-pill px-3 py-2">تقديرية</span>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">مستوى السكر الحالي</label>
+                      <input type="number" class="form-control calc-trigger" id="currentBg" placeholder="أدخل القراءة الحالية">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">السكر المستهدف</label>
+                      <input type="number" class="form-control calc-trigger" id="targetBgCalc" placeholder="من الإعدادات">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">معامل التصحيح</label>
+                      <input type="number" class="form-control calc-trigger" id="correctionFactorCalc" placeholder="من الإعدادات">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">الإنسولين الفعّال الحالي</label>
+                      <input type="number" step="0.01" class="form-control calc-trigger" id="iobCalc" placeholder="اختياري">
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button class="btn btn-primary" type="button" onclick="calculateCorrectionDose()">
+                      <i class="fa-solid fa-bolt me-1"></i>
+                      احسب الجرعة
+                    </button>
+                    <button class="btn btn-soft" type="button" onclick="useCorrectionInMealDose()">
+                      <i class="fa-solid fa-share-from-square me-1"></i>
+                      استخدام هذه الجرعة في جرعة الوجبة
+                    </button>
+                  </div>
+
+                  <div id="correctionAlert" class="mt-4"></div>
+                  <div id="correctionResult" class="result-box mt-3 d-none"></div>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="row g-3">
+                  <div class="col-6">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">السكر الحالي</div>
+                      <div class="fs-4 fw-bold" id="corCurrentBg">--</div>
+                      <div class="small-muted" id="corCurrentUnit">mg/dL</div>
+                      <i class="fa-solid fa-wave-square bg-icon-float"></i>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">السكر المستهدف</div>
+                      <div class="fs-4 fw-bold" id="corTargetBg">--</div>
+                      <div class="small-muted" id="corTargetUnit">mg/dL</div>
+                      <i class="fa-solid fa-bullseye bg-icon-float"></i>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">معامل التصحيح</div>
+                      <div class="fs-4 fw-bold" id="corIsf">--</div>
+                      <div class="small-muted">ISF</div>
+                      <i class="fa-solid fa-sliders bg-icon-float"></i>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">الإنسولين الفعّال</div>
+                      <div class="fs-4 fw-bold" id="corIob">--</div>
+                      <div class="small-muted">وحدة</div>
+                      <i class="fa-solid fa-syringe bg-icon-float"></i>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">الجرعة التصحيحية النهائية</div>
+                      <div class="fs-2 fw-bold" id="corFinalDose">--</div>
+                      <div class="small-muted">وحدة إنسولين</div>
+                      <i class="fa-solid fa-droplet bg-icon-float"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carb Ratio -->
+          <div class="tab-pane fade" id="tab-carb-ratio" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="section-card p-4 h-100">
+                  <h3 class="h5 fw-bold mb-3">حساب معدل الكارب</h3>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">إجمالي الكربوهيدرات</label>
+                      <input type="number" class="form-control" id="carbRatioCarbs" placeholder="مثال: 60">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">عدد وحدات الإنسولين</label>
+                      <input type="number" step="0.01" class="form-control" id="carbRatioUnits" placeholder="مثال: 5">
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button class="btn btn-primary" type="button" onclick="calculateCarbRatio()">
+                      <i class="fa-solid fa-calculator me-1"></i>
+                      احسب معدل الكارب
+                    </button>
+                    <button class="btn btn-soft" type="button" onclick="adoptCarbRatio()">
+                      <i class="fa-solid fa-check me-1"></i>
+                      اعتماد كمعدل الكارب الحالي
+                    </button>
+                  </div>
+
+                  <div id="carbRatioResult" class="mt-4"></div>
+
+                  <div class="helper-note p-3 mt-3 small-muted">
+                    مثال: إذا كانت 60 غرام كربوهيدرات تحتاج 5 وحدات، فمعدل الكارب = 12 غرام لكل 1 وحدة إنسولين.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="kpi-card p-4 h-100">
+                  <div class="small-muted mb-2">النتيجة الحالية</div>
+                  <div class="fs-2 fw-bold mb-2" id="carbRatioDisplay">--</div>
+                  <div class="small-muted">كل 1 وحدة إنسولين تغطي هذا المقدار من الكربوهيدرات.</div>
+                  <i class="fa-solid fa-divide bg-icon-float"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meal Dose -->
+          <div class="tab-pane fade" id="tab-meal-dose" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="section-card p-4 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h5 fw-bold mb-0">حساب جرعة الوجبة</h3>
+                    <span class="badge badge-soft rounded-pill px-3 py-2">يشمل التصحيح عند الحاجة</span>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">إجمالي كربوهيدرات الوجبة</label>
+                      <input type="number" class="form-control meal-trigger" id="mealCarbs" placeholder="مثال: 72">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">معدل الكارب / ICR</label>
+                      <input type="number" class="form-control meal-trigger" id="mealCarbRatio" placeholder="من الإعدادات">
+                    </div>
+                  </div>
+
+                  <div class="form-check form-switch mt-4">
+                    <input class="form-check-input" type="checkbox" id="includeCorrectionSwitch">
+                    <label class="form-check-label fw-semibold" for="includeCorrectionSwitch">
+                      إضافة الجرعة التصحيحية المحسوبة
+                    </label>
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button class="btn btn-primary" type="button" onclick="calculateMealDose()">
+                      <i class="fa-solid fa-utensils me-1"></i>
+                      احسب جرعة الوجبة
+                    </button>
+                    <button class="btn btn-soft" type="button" onclick="copyMealResult()">
+                      <i class="fa-regular fa-copy me-1"></i>
+                      نسخ النتيجة
+                    </button>
+                  </div>
+
+                  <div id="mealDoseResult" class="mt-4"></div>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="row g-3">
+                  <div class="col-6">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">كربوهيدرات الوجبة</div>
+                      <div class="fs-4 fw-bold" id="mealKpiCarbs">--</div>
+                      <div class="small-muted">غرام</div>
+                      <i class="fa-solid fa-bread-slice bg-icon-float"></i>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">معدل الكارب</div>
+                      <div class="fs-4 fw-bold" id="mealKpiRatio">--</div>
+                      <div class="small-muted">غ/وحدة</div>
+                      <i class="fa-solid fa-divide bg-icon-float"></i>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">جرعة الوجبة</div>
+                      <div class="fs-4 fw-bold" id="mealKpiDose">--</div>
+                      <div class="small-muted">وحدة</div>
+                      <i class="fa-solid fa-bowl-rice bg-icon-float"></i>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">جرعة التصحيح</div>
+                      <div class="fs-4 fw-bold" id="mealKpiCorrection">--</div>
+                      <div class="small-muted">وحدة</div>
+                      <i class="fa-solid fa-syringe bg-icon-float"></i>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="kpi-card p-3">
+                      <div class="small-muted">الجرعة النهائية</div>
+                      <div class="fs-2 fw-bold" id="mealKpiFinal">--</div>
+                      <div class="small-muted">وحدة إنسولين</div>
+                      <i class="fa-solid fa-heart-circle-check bg-icon-float"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foods -->
+          <div class="tab-pane fade" id="tab-foods" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-lg-8">
+                <div class="section-card p-4">
+                  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
+                    <div>
+                      <h3 class="h5 fw-bold mb-1">الوجبات الشائعة</h3>
+                      <p class="small-muted mb-0">القيم تقريبية وقد تختلف حسب الكمية وطريقة التحضير.</p>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                      <input type="text" id="foodSearch" class="form-control" placeholder="ابحث عن صنف..." oninput="filterFoods()">
+                      <select id="foodCategoryFilter" class="form-select" onchange="filterFoods()">
+                        <option value="all">كل التصنيفات</option>
+                        <option value="خبز وحبوب">خبز وحبوب</option>
+                        <option value="فواكه">فواكه</option>
+                        <option value="مشروبات">مشروبات</option>
+                        <option value="وجبات سريعة">وجبات سريعة</option>
+                        <option value="وجبات شعبية">وجبات شعبية</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="row g-3" id="foodLibrary"></div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="section-card p-4 mb-4">
+                  <h3 class="h5 fw-bold mb-3">سلة الوجبة الحالية</h3>
+                  <div class="row g-3">
+                    <div class="col-6">
+                      <div class="kpi-card p-3">
+                        <div class="small-muted">عدد العناصر</div>
+                        <div class="fs-4 fw-bold" id="basketItemsCount">0</div>
+                        <i class="fa-solid fa-basket-shopping bg-icon-float"></i>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="kpi-card p-3">
+                        <div class="small-muted">إجمالي الكربوهيدرات</div>
+                        <div class="fs-4 fw-bold" id="basketTotalCarbs">0</div>
+                        <div class="small-muted">غرام</div>
+                        <i class="fa-solid fa-wheat-awn bg-icon-float"></i>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="kpi-card p-3">
+                        <div class="small-muted">الوحدات المتوقعة</div>
+                        <div class="fs-3 fw-bold" id="basketEstimatedUnits">0</div>
+                        <div class="small-muted">بحسب معدل الكارب الحالي</div>
+                        <i class="fa-solid fa-calculator bg-icon-float"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button class="btn btn-primary" type="button" onclick="sendBasketToMealDose()">
+                      <i class="fa-solid fa-arrow-left me-1"></i>
+                      نقل الإجمالي إلى جرعة الوجبة
+                    </button>
+                    <button class="btn btn-outline-danger" type="button" onclick="clearFoodBasket()">
+                      <i class="fa-solid fa-trash me-1"></i>
+                      مسح السلة
+                    </button>
+                  </div>
+                </div>
+
+                <div class="section-card p-4">
+                  <h4 class="h6 fw-bold mb-3">عناصر السلة</h4>
+                  <div id="foodBasketList" class="small-muted">لا توجد عناصر مضافة بعد.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Meal -->
+          <div class="tab-pane fade" id="tab-custom-meal" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="section-card p-4 mb-4">
+                  <h3 class="h5 fw-bold mb-3">إضافة عنصر مخصص</h3>
+
+                  <div class="row g-3">
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">اسم العنصر</label>
+                      <input type="text" class="form-control" id="customItemName" placeholder="مثال: شوربة">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">الكمية</label>
+                      <input type="text" class="form-control" id="customItemQty" placeholder="مثال: 1 كوب">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">الكربوهيدرات</label>
+                      <input type="number" class="form-control" id="customItemCarbs" placeholder="مثال: 18">
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button class="btn btn-primary" type="button" onclick="addCustomMealItem()">
+                      <i class="fa-solid fa-plus me-1"></i>
+                      إضافة العنصر
+                    </button>
+                    <button class="btn btn-soft" type="button" data-bs-toggle="modal" data-bs-target="#saveMealModal">
+                      <i class="fa-solid fa-bookmark me-1"></i>
+                      حفظ الوجبة
+                    </button>
+                  </div>
+                </div>
+
+                <div class="section-card p-4">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h5 fw-bold mb-0">العناصر الحالية</h3>
+                    <span class="badge badge-soft rounded-pill px-3 py-2">قابلة للحذف والتعديل السريع</span>
+                  </div>
+
+                  <div class="table-responsive">
+                    <table class="table align-middle">
+                      <thead>
+                        <tr>
+                          <th>الصنف</th>
+                          <th>الكمية</th>
+                          <th>الكربوهيدرات</th>
+                          <th>إجراء</th>
+                        </tr>
+                      </thead>
+                      <tbody id="customMealTableBody">
+                        <tr>
+                          <td colspan="4" class="text-center small-muted py-4">لا توجد عناصر حالياً.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                      <div class="kpi-card p-3">
+                        <div class="small-muted">إجمالي الكربوهيدرات</div>
+                        <div class="fs-3 fw-bold" id="customMealTotalCarbs">0</div>
+                        <div class="small-muted">غرام</div>
+                        <i class="fa-solid fa-wheat-awn bg-icon-float"></i>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="kpi-card p-3">
+                        <div class="small-muted">الوحدات المتوقعة</div>
+                        <div class="fs-3 fw-bold" id="customMealEstimatedUnits">0</div>
+                        <div class="small-muted">بحسب معدل الكارب</div>
+                        <i class="fa-solid fa-syringe bg-icon-float"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="section-card p-4 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h5 fw-bold mb-0">الوجبات المحفوظة</h3>
+                    <span class="badge badge-soft rounded-pill px-3 py-2">localStorage</span>
+                  </div>
+                  <div id="savedMealsList" class="row g-3">
+                    <div class="col-12">
+                      <div class="small-muted">لا توجد وجبات محفوظة حتى الآن.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerts -->
+          <div class="tab-pane fade" id="tab-alerts" role="tabpanel">
+            <div class="section-card p-4">
+              <h3 class="h5 fw-bold mb-4">تنبيهات مهمة</h3>
+
+              <div class="alert alert-warning d-flex align-items-start gap-2">
+                <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+                <div>هذه الحاسبة أداة مساعدة فقط، وليست بديلاً عن التوجيه الطبي أو الخطة العلاجية الشخصية.</div>
+              </div>
+
+              <div class="alert alert-info d-flex align-items-start gap-2">
+                <i class="fa-solid fa-user-doctor mt-1"></i>
+                <div>اعتمد قيم السكر المستهدف ومعامل التصحيح ومعدل الكارب وفق توصية الطبيب أو مثقف السكري.</div>
+              </div>
+
+              <div class="alert alert-danger d-flex align-items-start gap-2">
+                <i class="fa-solid fa-syringe mt-1"></i>
+                <div>عند انخفاض السكر لا تستخدم الجرعة التصحيحية إلا حسب الخطة العلاجية المعتمدة لديك.</div>
+              </div>
+
+              <div class="alert alert-secondary d-flex align-items-start gap-2">
+                <i class="fa-solid fa-scale-balanced mt-1"></i>
+                <div>القيم الغذائية تقريبية وقد تختلف باختلاف الكمية والعلامة التجارية وطريقة التحضير.</div>
+              </div>
+
+              <div class="alert alert-success d-flex align-items-start gap-2 mb-0">
+                <i class="fa-solid fa-heart-circle-check mt-1"></i>
+                <div>راجع الجرعات دائماً وفق ظروفك الحالية مثل النشاط البدني، المرض، وقت الوجبة، والإنسولين الفعّال.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="text-center py-3 footer-note">
+        تم التطوير كأداة مساعدة تعليمية لمرضى السكري النوع الأول — المعلومات لا تغني عن المختص.
+      </footer>
     </div>
-  </footer>
+  </div>
 
-  <!-- Scroll to top -->
+  <!-- Save Meal Modal -->
+  <div class="modal fade" id="saveMealModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">حفظ الوجبة</h5>
+          <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label fw-semibold">اسم الوجبة</label>
+          <input type="text" id="mealNameInput" class="form-control" placeholder="مثال: فطور السبت">
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إغلاق</button>
+          <button type="button" class="btn btn-primary" onclick="saveMeal()">حفظ</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <i class="fas fa-arrow-up"></i>
+  <!-- Scroll To Top -->
+  <button class="btn btn-primary floating-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+    <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <!-- Bootstrap 5 JS -->
+  <!-- Toasts -->
+  <div class="toast-container position-fixed top-0 start-0 p-3" id="toastContainer"></div>
 
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    /* ============================================================
-       FOOD DATABASE
-    ============================================================ */
-    const FOOD_DB = [
-      // خبز وحبوب
-      { name: 'شريحة خبز أبيض',  qty: 'شريحة (25غ)',          carbs: 12, cat: 'خبز وحبوب' },
-      { name: 'شريحة خبز بر',    qty: 'شريحة (25غ)',          carbs: 11, cat: 'خبز وحبوب' },
-      { name: 'كوب رز مطبوخ',    qty: 'كوب (180غ)',           carbs: 45, cat: 'خبز وحبوب' },
-      { name: 'نصف كوب مكرونة',  qty: 'نصف كوب مطبوخ (80غ)', carbs: 20, cat: 'خبز وحبوب' },
-      { name: 'شوفان',            qty: 'نصف كوب جاف (40غ)',   carbs: 27, cat: 'خبز وحبوب' },
-      // فواكه
-      { name: 'تفاحة متوسطة',    qty: 'حبة (150غ)',           carbs: 20, cat: 'فواكه' },
-      { name: 'موزة متوسطة',     qty: 'حبة (120غ)',           carbs: 27, cat: 'فواكه' },
-      { name: 'عصير برتقال',     qty: 'كوب (240مل)',          carbs: 26, cat: 'فواكه' },
-      { name: 'تمرات',            qty: '3 تمرات (30غ)',        carbs: 22, cat: 'فواكه' },
-      // ألبان
-      { name: 'كوب حليب',        qty: 'كوب (240مل)',          carbs: 12, cat: 'ألبان' },
-      { name: 'زبادي',            qty: 'كوب (200غ)',           carbs: 11, cat: 'ألبان' },
-      // وجبات سريعة
-      { name: 'بطاطس مقلية',     qty: 'حصة صغيرة (100غ)',    carbs: 34, cat: 'وجبات سريعة' },
-      { name: 'برجر',             qty: 'برجر متوسط بخبز',     carbs: 45, cat: 'وجبات سريعة' },
-      { name: 'بيتزا',            qty: 'قطعة واحدة (120غ)',   carbs: 35, cat: 'وجبات سريعة' },
-      { name: 'بسكويت',           qty: '4 قطع (30غ)',          carbs: 22, cat: 'وجبات سريعة' },
-      { name: 'مشروب غازي',      qty: 'علبة (330مل)',         carbs: 36, cat: 'وجبات سريعة' },
-      // وجبات سعودية
-      { name: 'خبز تميس',        qty: 'ربع رغيف',            carbs: 35, cat: 'وجبات سعودية' },
-      { name: 'كبسة دجاج',       qty: 'طبق متوسط (رز)',      carbs: 70, cat: 'وجبات سعودية' },
-      { name: 'جريش',             qty: 'طبق متوسط',           carbs: 55, cat: 'وجبات سعودية' },
-      { name: 'قرصان',            qty: 'طبق متوسط',           carbs: 60, cat: 'وجبات سعودية' },
-      { name: 'مطازيز',           qty: 'طبق متوسط',           carbs: 65, cat: 'وجبات سعودية' },
-      { name: 'مرقوق',            qty: 'طبق متوسط',           carbs: 55, cat: 'وجبات سعودية' },
-      { name: 'شوربة عدس',       qty: 'كوب (240مل)',          carbs: 20, cat: 'وجبات سعودية' },
-      { name: 'سمبوسة',           qty: '2 قطعة',               carbs: 24, cat: 'وجبات سعودية' },
-      { name: 'فول مدمس',        qty: 'نصف كوب',              carbs: 20, cat: 'وجبات سعودية' },
-      { name: 'فلافل',            qty: '3 حبات',               carbs: 17, cat: 'وجبات سعودية' },
+    const STORAGE_KEYS = {
+      settings: 't1d_settings',
+      savedMeals: 't1d_saved_meals',
+      theme: 't1d_theme',
+      state: 't1d_runtime_state'
+    };
+
+    const defaultSettings = {
+      targetBg: 120,
+      correctionFactor: 50,
+      carbRatio: 12,
+      unit: 'mg/dL',
+      iob: 0
+    };
+
+    const appState = {
+      lastCorrectionDose: 0,
+      lastCurrentBg: null,
+      mealDose: 0,
+      finalMealDose: 0,
+      mealCarbs: 0,
+      currentFoodBasket: [],
+      currentCustomMeal: [],
+      lastCarbRatioCalc: null
+    };
+
+    const foodLibraryData = [
+      { name: 'شريحة خبز أبيض', qty: '1 شريحة', carbs: 15, category: 'خبز وحبوب', icon: 'fa-bread-slice' },
+      { name: 'شريحة خبز بر', qty: '1 شريحة', carbs: 13, category: 'خبز وحبوب', icon: 'fa-bread-slice' },
+      { name: 'كوب أرز مطبوخ', qty: '1 كوب', carbs: 45, category: 'خبز وحبوب', icon: 'fa-bowl-rice' },
+      { name: 'نصف كوب مكرونة', qty: '1/2 كوب', carbs: 22, category: 'خبز وحبوب', icon: 'fa-wheat-awn' },
+      { name: 'تفاحة متوسطة', qty: '1 حبة', carbs: 25, category: 'فواكه', icon: 'fa-apple-whole' },
+      { name: 'موزة متوسطة', qty: '1 حبة', carbs: 27, category: 'فواكه', icon: 'fa-lemon' },
+      { name: 'كوب حليب', qty: '1 كوب', carbs: 12, category: 'مشروبات', icon: 'fa-glass-water' },
+      { name: '3 تمرات', qty: '3 حبات', carbs: 18, category: 'فواكه', icon: 'fa-seedling' },
+      { name: 'كوب عصير برتقال', qty: '1 كوب', carbs: 26, category: 'مشروبات', icon: 'fa-glass-water' },
+      { name: 'بطاطس مقلية', qty: 'متوسط', carbs: 45, category: 'وجبات سريعة', icon: 'fa-burger' },
+      { name: 'برجر', qty: '1 ساندويتش', carbs: 30, category: 'وجبات سريعة', icon: 'fa-burger' },
+      { name: 'قطعة بيتزا', qty: '1 قطعة', carbs: 36, category: 'وجبات سريعة', icon: 'fa-pizza-slice' },
+      { name: 'نصف كوب شوفان', qty: '1/2 كوب', carbs: 27, category: 'خبز وحبوب', icon: 'fa-wheat-awn' },
+      { name: 'زبادي', qty: '1 علبة', carbs: 17, category: 'مشروبات', icon: 'fa-jar' },
+      { name: 'بسكويت', qty: '3 حبات', carbs: 18, category: 'خبز وحبوب', icon: 'fa-cookie' },
+      { name: 'مشروب غازي', qty: 'علبة', carbs: 39, category: 'مشروبات', icon: 'fa-can-food' },
+      { name: 'كبسة', qty: '1 طبق متوسط', carbs: 65, category: 'وجبات شعبية', icon: 'fa-bowl-food' },
+      { name: 'جريش', qty: '1 طبق', carbs: 42, category: 'وجبات شعبية', icon: 'fa-bowl-food' },
+      { name: 'قرصان', qty: '1 طبق', carbs: 50, category: 'وجبات شعبية', icon: 'fa-bowl-food' },
+      { name: 'مطازيز', qty: '1 طبق', carbs: 48, category: 'وجبات شعبية', icon: 'fa-bowl-food' },
+      { name: 'مرقوق', qty: '1 طبق', carbs: 46, category: 'وجبات شعبية', icon: 'fa-bowl-food' },
+      { name: 'شوربة عدس', qty: '1 كوب', carbs: 20, category: 'وجبات شعبية', icon: 'fa-mug-hot' },
+      { name: 'سمبوسة', qty: '1 حبة', carbs: 10, category: 'وجبات شعبية', icon: 'fa-cheese' },
+      { name: 'خبز تميس', qty: '1/2 رغيف', carbs: 30, category: 'وجبات شعبية', icon: 'fa-bread-slice' },
+      { name: 'فول', qty: '1 كوب', carbs: 30, category: 'وجبات شعبية', icon: 'fa-bowl-food' },
+      { name: 'فلافل', qty: '4 حبات', carbs: 18, category: 'وجبات شعبية', icon: 'fa-circle' }
     ];
 
-    /* ============================================================
-       APP STATE
-    ============================================================ */
-    let basketItems       = [];
-    let customMealItems   = [];
-    let lastCorrectionDose = 0;
-    let activeCategory    = 'الكل';
+    function formatNumber(value, decimals = 2) {
+      const num = Number(value);
+      if (!isFinite(num)) return '--';
+      return Number.isInteger(num) ? String(num) : num.toFixed(decimals);
+    }
 
-    /* ============================================================
-       INIT
-    ============================================================ */
-    document.addEventListener('DOMContentLoaded', () => {
-      loadSettings();
-      renderFoodFilter();
-      renderFoodGrid();
-      loadSavedMeals();
-      applyTheme(localStorage.getItem('theme') || 'light');
-      window.addEventListener('scroll', () => {
-        document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
-      });
-    });
+    function parseNum(value) {
+      const n = parseFloat(value);
+      return isNaN(n) ? null : n;
+    }
 
-    /* ============================================================
-       SETTINGS
-    ============================================================ */
+    function showToast(message, type = 'primary') {
+      const container = document.getElementById('toastContainer');
+      const id = 'toast-' + Date.now();
+
+      const toastEl = document.createElement('div');
+      toastEl.className = `toast align-items-center border-0 text-bg-${type}`;
+      toastEl.id = id;
+      toastEl.setAttribute('role', 'alert');
+      toastEl.setAttribute('aria-live', 'assertive');
+      toastEl.setAttribute('aria-atomic', 'true');
+
+      toastEl.innerHTML = `
+        <div class="d-flex">
+          <div class="toast-body fw-semibold">${message}</div>
+          <button type="button" class="btn-close btn-close-white ms-2 me-auto m-2" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      `;
+
+      container.appendChild(toastEl);
+      const toast = new bootstrap.Toast(toastEl, { delay: 2600 });
+      toast.show();
+      toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
+    }
+
+    function saveRuntimeState() {
+      localStorage.setItem(STORAGE_KEYS.state, JSON.stringify({
+        lastCorrectionDose: appState.lastCorrectionDose,
+        lastCurrentBg: appState.lastCurrentBg,
+        mealDose: appState.mealDose,
+        finalMealDose: appState.finalMealDose,
+        mealCarbs: appState.mealCarbs,
+        currentFoodBasket: appState.currentFoodBasket
+      }));
+    }
+
+    function loadRuntimeState() {
+      const raw = localStorage.getItem(STORAGE_KEYS.state);
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        appState.lastCorrectionDose = saved.lastCorrectionDose || 0;
+        appState.lastCurrentBg = saved.lastCurrentBg ?? null;
+        appState.mealDose = saved.mealDose || 0;
+        appState.finalMealDose = saved.finalMealDose || 0;
+        appState.mealCarbs = saved.mealCarbs || 0;
+        appState.currentFoodBasket = Array.isArray(saved.currentFoodBasket) ? saved.currentFoodBasket : [];
+      } catch (_) {}
+    }
+
     function saveSettings() {
-      const s = getSettingsFromForm();
-      if (!validateSettings(s)) return;
-      localStorage.setItem('t1d_settings', JSON.stringify(s));
-      showMsg('settings-msg', 'تم حفظ الإعدادات بنجاح ✓', 'success');
-      updateUnitLabels();
-      updateBasketUnits();
-      updateCustomMealTotals();
-      updateKPIs();
+      const targetBg = parseNum(document.getElementById('targetBg').value);
+      const correctionFactor = parseNum(document.getElementById('correctionFactor').value);
+      const carbRatio = parseNum(document.getElementById('carbRatioSetting').value);
+      const unit = document.getElementById('unitSetting').value;
+      const iob = parseNum(document.getElementById('iobSetting').value) ?? 0;
+
+      if (targetBg === null || targetBg <= 0 || correctionFactor === null || correctionFactor <= 0 || carbRatio === null || carbRatio <= 0) {
+        showToast('تأكد من إدخال قيم صحيحة أكبر من صفر.', 'danger');
+        return;
+      }
+
+      const settings = { targetBg, correctionFactor, carbRatio, unit, iob };
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+
+      fillCalcInputsFromSettings(settings);
+      updateSettingsSummary(settings);
+      updateKpis();
+      showToast('تم حفظ الإعدادات بنجاح.', 'success');
     }
 
     function loadSettings() {
-      const raw = localStorage.getItem('t1d_settings');
-      if (!raw) return;
-      try {
-        const s = JSON.parse(raw);
-        if (s.targetBG) document.getElementById('targetBG').value = s.targetBG;
-        if (s.isf)      document.getElementById('isf').value      = s.isf;
-        if (s.icr)      document.getElementById('icr').value      = s.icr;
-        if (s.unit)     document.getElementById('unit').value     = s.unit;
-        if (s.iob)      document.getElementById('iob').value      = s.iob;
-        updateUnitLabels();
-      } catch (e) { console.error('loadSettings error', e); }
-    }
+      const raw = localStorage.getItem(STORAGE_KEYS.settings);
+      const settings = raw ? JSON.parse(raw) : defaultSettings;
 
-    function getSettingsFromForm() {
-      return {
-        targetBG : parseFloat(document.getElementById('targetBG').value) || 0,
-        isf      : parseFloat(document.getElementById('isf').value)      || 0,
-        icr      : parseFloat(document.getElementById('icr').value)      || 0,
-        unit     : document.getElementById('unit').value,
-        iob      : parseFloat(document.getElementById('iob').value)      || 0,
-      };
-    }
+      document.getElementById('targetBg').value = settings.targetBg ?? defaultSettings.targetBg;
+      document.getElementById('correctionFactor').value = settings.correctionFactor ?? defaultSettings.correctionFactor;
+      document.getElementById('carbRatioSetting').value = settings.carbRatio ?? defaultSettings.carbRatio;
+      document.getElementById('unitSetting').value = settings.unit ?? defaultSettings.unit;
+      document.getElementById('iobSetting').value = settings.iob ?? defaultSettings.iob;
 
-    function getSavedSettings() {
-      try { return JSON.parse(localStorage.getItem('t1d_settings') || 'null'); }
-      catch (e) { return null; }
-    }
-
-    function validateSettings(s) {
-      if (!s.targetBG || s.targetBG < 40 || s.targetBG > 400) {
-        showMsg('settings-msg', 'الرجاء إدخال سكر مستهدف صحيح (40–400)', 'danger'); return false;
-      }
-      if (!s.isf || s.isf <= 0) {
-        showMsg('settings-msg', 'الرجاء إدخال معامل تصحيح صحيح أكبر من صفر', 'danger'); return false;
-      }
-      if (!s.icr || s.icr <= 0) {
-        showMsg('settings-msg', 'الرجاء إدخال معدل كارب صحيح أكبر من صفر', 'danger'); return false;
-      }
-      return true;
+      fillCalcInputsFromSettings(settings);
+      updateSettingsSummary(settings);
+      updateUnitLabels(settings.unit ?? 'mg/dL');
     }
 
     function resetSettings() {
-      if (!confirm('هل أنت متأكد من إعادة تعيين جميع الإعدادات؟')) return;
-      localStorage.removeItem('t1d_settings');
-      ['targetBG','isf','icr','iob'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('unit').value = 'mgdl';
-      showMsg('settings-msg', 'تمت إعادة التعيين', 'warning');
-      updateUnitLabels();
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(defaultSettings));
+      loadSettings();
+      calculateMealBasketSummary();
+      updateKpis();
+      showToast('تمت إعادة الإعدادات إلى القيم الافتراضية.', 'warning');
     }
 
-    function updateUnitLabels() {
-      const unit   = document.getElementById('unit').value;
-      const bgLbl  = unit === 'mgdl' ? 'mg/dL' : 'mmol/L';
-      const isfLbl = unit === 'mgdl' ? 'mg/dL/u' : 'mmol/L/u';
-      setTxt('unit-label-target', bgLbl);
-      setTxt('unit-label-cbg',    bgLbl);
-      setTxt('unit-label-ctbg',   bgLbl);
-      setTxt('unit-label-cisf',   isfLbl);
-      setTxt('unit-label-isf',    isfLbl);
+    function getSettings() {
+      const raw = localStorage.getItem(STORAGE_KEYS.settings);
+      return raw ? JSON.parse(raw) : { ...defaultSettings };
     }
 
-    function fillFromSettings(type) {
-      const s = getSavedSettings();
-      if (!s) { showToast('الرجاء حفظ الإعدادات أولاً'); return; }
-      if (type === 'correction') {
-        if (s.targetBG) document.getElementById('corrTargetBG').value = s.targetBG;
-        if (s.isf)      document.getElementById('corrISF').value      = s.isf;
-        if (s.iob)      document.getElementById('corrIOB').value      = s.iob;
-        calculateCorrectionDose();
-      } else if (type === 'meal') {
-        if (s.icr) { document.getElementById('mealICR').value = s.icr; calculateMealDose(); }
-      }
+    function fillCalcInputsFromSettings(settings) {
+      document.getElementById('targetBgCalc').value = settings.targetBg ?? '';
+      document.getElementById('correctionFactorCalc').value = settings.correctionFactor ?? '';
+      document.getElementById('iobCalc').value = settings.iob ?? '';
+      document.getElementById('mealCarbRatio').value = settings.carbRatio ?? '';
+      updateUnitLabels(settings.unit ?? 'mg/dL');
     }
 
-    /* ============================================================
-       CORRECTION DOSE
-       Formula: (currentBG - targetBG) / ISF - IOB
-    ============================================================ */
+    function updateSettingsSummary(settings = getSettings()) {
+      document.getElementById('summaryTargetBg').textContent = formatNumber(settings.targetBg, 0);
+      document.getElementById('summaryCorrectionFactor').textContent = formatNumber(settings.correctionFactor, 0);
+      document.getElementById('summaryCarbRatio').textContent = formatNumber(settings.carbRatio, 2);
+      document.getElementById('summaryIob').textContent = formatNumber(settings.iob || 0, 2);
+      document.getElementById('summaryTargetUnit').textContent = settings.unit;
+    }
+
+    function updateUnitLabels(unit) {
+      document.getElementById('kpiUnitLabel1').textContent = unit;
+      document.getElementById('kpiUnitLabel2').textContent = unit;
+      document.getElementById('corCurrentUnit').textContent = unit;
+      document.getElementById('corTargetUnit').textContent = unit;
+    }
+
     function calculateCorrectionDose() {
-      const currentBG = parseFloat(document.getElementById('currentBG').value);
-      const targetBG  = parseFloat(document.getElementById('corrTargetBG').value);
-      const isf       = parseFloat(document.getElementById('corrISF').value);
-      const iob       = parseFloat(document.getElementById('corrIOB').value) || 0;
-      const div       = document.getElementById('correctionResult');
+      const currentBg = parseNum(document.getElementById('currentBg').value);
+      const targetBg = parseNum(document.getElementById('targetBgCalc').value);
+      const correctionFactor = parseNum(document.getElementById('correctionFactorCalc').value);
+      const iob = parseNum(document.getElementById('iobCalc').value) ?? 0;
+      const unit = getSettings().unit || 'mg/dL';
 
-      // Clear if inputs empty
-      if (!currentBG || !targetBG || !isf) { div.style.display = 'none'; return; }
-      if (isf <= 0) { showError(div, 'معامل التصحيح يجب أن يكون أكبر من صفر'); return; }
+      const correctionAlert = document.getElementById('correctionAlert');
+      const correctionResult = document.getElementById('correctionResult');
+      correctionAlert.innerHTML = '';
+      correctionResult.classList.add('d-none');
 
-      // Low BG warning
-      const s = getSavedSettings();
-      const lowThreshold = (s && s.unit === 'mmoll') ? 3.9 : 70;
-      if (currentBG < lowThreshold) {
-        div.style.display = 'block';
-        div.innerHTML = `
-          <div class="custom-alert custom-alert-danger animate-in">
-            <span class="alert-icon"><i class="fas fa-exclamation-triangle"></i></span>
-            <div><strong>تحذير: السكر منخفض!</strong><br>لا تحسب جرعة تصحيحية الآن. عالج الانخفاض فوراً حسب خطتك العلاجية.</div>
-          </div>`;
+      if (currentBg === null || targetBg === null || correctionFactor === null) {
+        correctionAlert.innerHTML = `<div class="alert alert-danger mb-0">يرجى تعبئة جميع الحقول الأساسية للحساب.</div>`;
         return;
       }
 
-      const rawDose = (currentBG - targetBG) / isf;
-      const dose    = Math.max(0, rawDose - iob);
+      if (correctionFactor <= 0 || targetBg <= 0 || currentBg <= 0) {
+        correctionAlert.innerHTML = `<div class="alert alert-danger mb-0">يجب أن تكون القيم أكبر من صفر.</div>`;
+        return;
+      }
 
-      lastCorrectionDose = dose;
-      document.getElementById('kpi-correction').textContent = fmt(dose);
+      appState.lastCurrentBg = currentBg;
+      let rawDose = (currentBg - targetBg) / correctionFactor;
+      let finalDose = rawDose - iob;
 
-      const doseHtml = dose <= 0
-        ? `<div style="color:var(--accent2);font-size:1rem;font-weight:700;margin:8px 0;"><i class="fas fa-check-circle me-1"></i>لا حاجة لجرعة تصحيحية</div>`
-        : `<div class="result-value">${fmt(dose)}</div><div class="result-unit mb-2">وحدة إنسولين</div>`;
+      if (currentBg < targetBg) {
+        rawDose = 0;
+        finalDose = 0;
+        correctionAlert.innerHTML = `<div class="alert alert-warning mb-0"><strong>تنبيه:</strong> السكر الحالي أقل من المستهدف، لذلك لا توجد جرعة تصحيحية مقترحة.</div>`;
+      } else if ((unit === 'mg/dL' && currentBg < 70) || (unit === 'mmol/L' && currentBg < 3.9)) {
+        rawDose = 0;
+        finalDose = 0;
+        correctionAlert.innerHTML = `<div class="alert alert-danger mb-0"><strong>انخفاض سكر:</strong> لا تستخدم الجرعة التصحيحية دون الرجوع إلى خطتك العلاجية.</div>`;
+      } else if (finalDose <= 0) {
+        finalDose = 0;
+        correctionAlert.innerHTML = `<div class="alert alert-info mb-0">بعد خصم الإنسولين الفعّال لا توجد جرعة تصحيحية إضافية مقترحة.</div>`;
+      }
 
-      div.style.display = 'block';
-      div.innerHTML = `
-        <div class="result-box animate-in">
-          <div class="result-title mb-2"><i class="fas fa-syringe me-1"></i> الجرعة التصحيحية المقترحة</div>
-          ${doseHtml}
-          <ul class="steps-list list-unstyled">
-            <li>● (${currentBG} − ${targetBG}) ÷ ${isf} = <span>${fmt(rawDose)} وحدة</span></li>
-            ${iob > 0 ? `<li>● ${fmt(rawDose)} − ${fmt(iob)} (IOB) = <span>${fmt(dose)} وحدة</span></li>` : ''}
-            ${dose <= 0 ? `<li style="color:var(--accent2);">● النتيجة صفر أو سالبة — لا حاجة لجرعة تصحيحية</li>` : ''}
-          </ul>
-        </div>`;
+      appState.lastCorrectionDose = Math.max(finalDose, 0);
+
+      correctionResult.classList.remove('d-none');
+      correctionResult.innerHTML = `
+        <div class="fw-bold fs-5 mb-2">الجرعة التصحيحية المقترحة: ${formatNumber(appState.lastCorrectionDose)} وحدة</div>
+        <div class="small-muted">
+          خطوات الحساب:
+          <br>
+          1) الفرق بين السكر الحالي والمستهدف = ${formatNumber(currentBg)} - ${formatNumber(targetBg)} = ${formatNumber(currentBg - targetBg)}
+          <br>
+          2) الجرعة الأولية = ${formatNumber(currentBg - targetBg)} ÷ ${formatNumber(correctionFactor)} = ${formatNumber(Math.max(rawDose, 0))}
+          <br>
+          3) بعد خصم الإنسولين الفعّال (${formatNumber(iob)}) = ${formatNumber(appState.lastCorrectionDose)} وحدة
+        </div>
+      `;
+
+      document.getElementById('corCurrentBg').textContent = formatNumber(currentBg);
+      document.getElementById('corTargetBg').textContent = formatNumber(targetBg);
+      document.getElementById('corIsf').textContent = formatNumber(correctionFactor);
+      document.getElementById('corIob').textContent = formatNumber(iob);
+      document.getElementById('corFinalDose').textContent = formatNumber(appState.lastCorrectionDose);
+
+      saveRuntimeState();
+      updateKpis();
     }
 
-    /* ============================================================
-       CARB RATIO
-       Formula: carbs / units
-    ============================================================ */
-    function calculateCarbRatio() {
-      const carbs = parseFloat(document.getElementById('carbsForRatio').value);
-      const units = parseFloat(document.getElementById('unitsForRatio').value);
-      const div   = document.getElementById('carbRatioResult');
+    function useCorrectionInMealDose() {
+      document.getElementById('includeCorrectionSwitch').checked = true;
+      const tabTrigger = document.querySelector('[data-bs-target="#tab-meal-dose"]');
+      bootstrap.Tab.getOrCreateInstance(tabTrigger).show();
+      showToast('تم تفعيل إضافة الجرعة التصحيحية في جرعة الوجبة.', 'success');
+    }
 
-      if (!carbs || !units) { div.style.display = 'none'; return; }
-      if (units <= 0) { showError(div, 'عدد الوحدات يجب أن يكون أكبر من صفر'); return; }
+    function calculateCarbRatio() {
+      const carbs = parseNum(document.getElementById('carbRatioCarbs').value);
+      const units = parseNum(document.getElementById('carbRatioUnits').value);
+      const resultBox = document.getElementById('carbRatioResult');
+
+      if (carbs === null || units === null) {
+        resultBox.innerHTML = `<div class="alert alert-danger mb-0">أدخل الكربوهيدرات وعدد الوحدات أولاً.</div>`;
+        return;
+      }
+
+      if (carbs <= 0 || units <= 0) {
+        resultBox.innerHTML = `<div class="alert alert-danger mb-0">يجب أن تكون القيم أكبر من صفر، ولا يمكن القسمة على صفر.</div>`;
+        return;
+      }
 
       const ratio = carbs / units;
-      div.style.display = 'block';
-      div.innerHTML = `
-        <div class="result-box animate-in">
-          <div class="result-title mb-2"><i class="fas fa-calculator me-1"></i> نتيجة معدل الكارب</div>
-          <div class="result-value">${fmt(ratio)}</div>
-          <div class="result-unit mb-2">غرام كارب لكل وحدة إنسولين</div>
-          <div class="custom-alert custom-alert-info mt-2" style="font-size:.85rem;margin-bottom:0;">
-            <span class="alert-icon"><i class="fas fa-info-circle"></i></span>
-            <div>كل وحدة إنسولين واحدة تغطي تقريباً <strong>${fmt(ratio)} غرام</strong> من الكربوهيدرات — يعتمد ذلك على خطتك العلاجية الشخصية.</div>
-          </div>
-        </div>`;
+      appState.lastCarbRatioCalc = ratio;
+
+      document.getElementById('carbRatioDisplay').textContent = formatNumber(ratio);
+      resultBox.innerHTML = `
+        <div class="alert alert-success mb-0">
+          كل <strong>1 وحدة إنسولين</strong> تغطي تقريباً <strong>${formatNumber(ratio)} غرام</strong> كربوهيدرات.
+        </div>
+      `;
     }
 
-    /* ============================================================
-       MEAL DOSE
-       Formula: mealDose = carbs / ICR | total = mealDose + correction
-    ============================================================ */
-    function calculateMealDose() {
-      const carbs      = parseFloat(document.getElementById('mealCarbs').value)     || 0;
-      const icr        = parseFloat(document.getElementById('mealICR').value)        || 0;
-      const correction = parseFloat(document.getElementById('mealCorrection').value) || 0;
-      const div        = document.getElementById('mealDoseResult');
-
-      if (!carbs && !icr) { div.style.display = 'none'; return; }
-      if (icr <= 0) { showError(div, 'الرجاء إدخال معدل كارب أكبر من صفر'); return; }
-
-      const mealDose  = carbs / icr;
-      const totalDose = Math.max(0, mealDose + correction);
-
-      // Update KPIs
-      document.getElementById('kpi-carbs').textContent    = carbs;
-      document.getElementById('kpi-mealdose').textContent = fmt(mealDose);
-      document.getElementById('kpi-total').textContent    = fmt(totalDose);
-      if (correction) document.getElementById('kpi-correction').textContent = fmt(correction);
-
-      div.style.display = 'block';
-      div.innerHTML = `
-        <div class="result-box animate-in">
-          <div class="result-title mb-3"><i class="fas fa-utensils me-1"></i> ملخص جرعة الوجبة</div>
-          <div class="row text-center g-3">
-            <div class="col-4">
-              <div class="result-title">جرعة الوجبة</div>
-              <div class="result-value" style="font-size:1.8rem;">${fmt(mealDose)}</div>
-              <div class="result-unit">وحدة</div>
-            </div>
-            <div class="col-4">
-              <div class="result-title">جرعة التصحيح</div>
-              <div class="result-value" style="font-size:1.8rem;color:var(--danger);">${fmt(correction)}</div>
-              <div class="result-unit">وحدة</div>
-            </div>
-            <div class="col-4">
-              <div class="result-title">الجرعة النهائية</div>
-              <div class="result-value" style="color:#7c3aed;">${fmt(totalDose)}</div>
-              <div class="result-unit">وحدة</div>
-            </div>
-          </div>
-          <ul class="steps-list list-unstyled mt-3">
-            <li>● جرعة الوجبة: ${carbs} غ ÷ ${icr} = <span>${fmt(mealDose)} وحدة</span></li>
-            <li>● الجرعة النهائية: ${fmt(mealDose)} + ${fmt(correction)} = <span>${fmt(totalDose)} وحدة</span></li>
-          </ul>
-          <button class="btn btn-outline-primary btn-sm mt-3" onclick="copyResult('الجرعة النهائية: ${fmt(totalDose)} وحدة | جرعة الوجبة: ${fmt(mealDose)} | تصحيح: ${fmt(correction)}')">
-            <i class="fas fa-copy"></i> نسخ النتيجة
-          </button>
-        </div>`;
-    }
-
-    function useLastCorrectionDose() {
-      document.getElementById('mealCorrection').value = fmt(lastCorrectionDose) !== '—' ? fmt(lastCorrectionDose) : 0;
-      calculateMealDose();
-    }
-
-    /* ============================================================
-       FOOD GRID
-    ============================================================ */
-    function renderFoodFilter() {
-      const cats = ['الكل', ...new Set(FOOD_DB.map(f => f.cat))];
-      document.getElementById('foodFilterPills').innerHTML = cats.map(c =>
-        `<button class="filter-pill${c === 'الكل' ? ' active' : ''}" onclick="filterFood('${c}', this)">${c}</button>`
-      ).join('');
-    }
-
-    function filterFood(cat, btn) {
-      activeCategory = cat;
-      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderFoodGrid();
-    }
-
-    const CAT_COLORS = {
-      'خبز وحبوب':    ['#e0f2fe','#0e7490'],
-      'فواكه':         ['#fce7f3','#be185d'],
-      'ألبان':         ['#f0fdf4','#059669'],
-      'وجبات سريعة':  ['#fff7ed','#c2410c'],
-      'وجبات سعودية': ['#fef3c7','#92400e'],
-    };
-
-    function renderFoodGrid() {
-      const items = activeCategory === 'الكل' ? FOOD_DB : FOOD_DB.filter(f => f.cat === activeCategory);
-      document.getElementById('foodGrid').innerHTML = items.map(f => {
-        const idx  = FOOD_DB.indexOf(f);
-        const cols = CAT_COLORS[f.cat] || ['#f1f5f9','#0e7490'];
-        return `
-          <div class="food-item" onclick="addFoodToMeal(${idx})">
-            <span class="food-category-badge" style="background:${cols[0]};color:${cols[1]};">${f.cat}</span>
-            <div class="food-name">${f.name}</div>
-            <div class="food-qty">${f.qty}</div>
-            <div class="food-carbs">${f.carbs} <span>غرام كارب</span></div>
-            <button class="btn btn-outline-primary btn-sm w-100" style="font-size:.75rem;padding:4px 8px;">
-              <i class="fas fa-plus"></i> إضافة للوجبة
-            </button>
-          </div>`;
-      }).join('');
-    }
-
-    /* ============================================================
-       MEAL BASKET
-    ============================================================ */
-    function addFoodToMeal(idx) {
-      basketItems.push({ ...FOOD_DB[idx] });
-      renderBasket();
-    }
-
-    function renderBasket() {
-      if (!basketItems.length) {
-        document.getElementById('mealBasket').style.display = 'none';
+    function adoptCarbRatio() {
+      if (!appState.lastCarbRatioCalc || appState.lastCarbRatioCalc <= 0) {
+        showToast('احسب معدل الكارب أولاً ثم اعتمده.', 'warning');
         return;
       }
-      document.getElementById('mealBasket').style.display = 'block';
-      document.getElementById('basketItems').innerHTML = basketItems.map((item, i) => `
-        <div class="basket-item">
-          <span><strong>${item.name}</strong> — ${item.qty}</span>
-          <div class="d-flex align-items-center gap-2">
-            <span class="badge-carbs">${item.carbs}غ</span>
-            <button class="btn btn-outline-danger btn-sm" style="padding:2px 8px;font-size:.72rem;" onclick="removeBasketItem(${i})">
-              <i class="fas fa-times"></i>
+
+      document.getElementById('carbRatioSetting').value = formatNumber(appState.lastCarbRatioCalc);
+      saveSettings();
+      document.getElementById('mealCarbRatio').value = formatNumber(appState.lastCarbRatioCalc);
+      showToast('تم اعتماد معدل الكارب الحالي في الإعدادات.', 'success');
+    }
+
+    function calculateMealDose() {
+      const mealCarbs = parseNum(document.getElementById('mealCarbs').value);
+      const carbRatio = parseNum(document.getElementById('mealCarbRatio').value);
+      const includeCorrection = document.getElementById('includeCorrectionSwitch').checked;
+      const mealDoseResult = document.getElementById('mealDoseResult');
+
+      if (mealCarbs === null || carbRatio === null) {
+        mealDoseResult.innerHTML = `<div class="alert alert-danger mb-0">أدخل كربوهيدرات الوجبة ومعدل الكارب.</div>`;
+        return;
+      }
+
+      if (mealCarbs < 0 || carbRatio <= 0) {
+        mealDoseResult.innerHTML = `<div class="alert alert-danger mb-0">تأكد من أن القيم صحيحة وأكبر من صفر.</div>`;
+        return;
+      }
+
+      const mealDose = mealCarbs / carbRatio;
+      const correctionDose = includeCorrection ? (appState.lastCorrectionDose || 0) : 0;
+      const finalDose = mealDose + correctionDose;
+
+      appState.mealDose = mealDose;
+      appState.finalMealDose = finalDose;
+      appState.mealCarbs = mealCarbs;
+
+      mealDoseResult.innerHTML = `
+        <div class="result-box">
+          <div class="fw-bold fs-5 mb-3">نتيجة الجرعة</div>
+          <div class="mb-2">جرعة الوجبة: <strong>${formatNumber(mealDose)} وحدة</strong></div>
+          <div class="mb-2">الجرعة التصحيحية: <strong>${formatNumber(correctionDose)} وحدة</strong></div>
+          <div class="mb-0">الجرعة النهائية: <strong>${formatNumber(finalDose)} وحدة</strong></div>
+        </div>
+      `;
+
+      document.getElementById('mealKpiCarbs').textContent = formatNumber(mealCarbs);
+      document.getElementById('mealKpiRatio').textContent = formatNumber(carbRatio);
+      document.getElementById('mealKpiDose').textContent = formatNumber(mealDose);
+      document.getElementById('mealKpiCorrection').textContent = formatNumber(correctionDose);
+      document.getElementById('mealKpiFinal').textContent = formatNumber(finalDose);
+
+      saveRuntimeState();
+      updateKpis();
+    }
+
+    function copyMealResult() {
+      if (!appState.finalMealDose && !appState.mealDose) {
+        showToast('لا توجد نتيجة محسوبة لنسخها بعد.', 'warning');
+        return;
+      }
+
+      const text = `جرعة الوجبة: ${formatNumber(appState.mealDose)} وحدة - الجرعة التصحيحية: ${formatNumber(appState.lastCorrectionDose)} وحدة - الجرعة النهائية: ${formatNumber(appState.finalMealDose)} وحدة`;
+      navigator.clipboard.writeText(text)
+        .then(() => showToast('تم نسخ النتيجة.', 'success'))
+        .catch(() => showToast('تعذر النسخ على هذا المتصفح.', 'danger'));
+    }
+
+    function renderFoodLibrary() {
+      const wrapper = document.getElementById('foodLibrary');
+      const search = (document.getElementById('foodSearch').value || '').trim().toLowerCase();
+      const category = document.getElementById('foodCategoryFilter').value;
+
+      const filtered = foodLibraryData.filter(item => {
+        const matchesSearch = item.name.toLowerCase().includes(search) || item.qty.toLowerCase().includes(search);
+        const matchesCategory = category === 'all' || item.category === category;
+        return matchesSearch && matchesCategory;
+      });
+
+      if (!filtered.length) {
+        wrapper.innerHTML = `
+          <div class="col-12">
+            <div class="alert alert-secondary mb-0">لا توجد نتائج مطابقة.</div>
+          </div>
+        `;
+        return;
+      }
+
+      wrapper.innerHTML = filtered.map((item, index) => `
+        <div class="col-md-6 col-xl-4">
+          <div class="food-card p-3">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+              <div>
+                <h4 class="h6 fw-bold mb-1">${item.name}</h4>
+                <div class="small-muted">${item.qty}</div>
+              </div>
+              <span class="badge badge-soft rounded-pill">${item.category}</span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="small-muted">الكربوهيدرات</div>
+              <div class="fw-bold fs-5">${formatNumber(item.carbs, 0)} غ</div>
+            </div>
+            <button class="btn btn-primary w-100" type="button" onclick="addFoodToMeal(${index}, true)">
+              <i class="fa-solid ${item.icon} me-1"></i>
+              إضافة للوجبة
             </button>
           </div>
-        </div>`).join('');
-
-      const total = basketItems.reduce((s, i) => s + i.carbs, 0);
-      document.getElementById('basketCarbs').textContent = `${total} غرام`;
-
-      const s = getSavedSettings();
-      document.getElementById('basketUnits').textContent =
-        (s && s.icr > 0) ? `${fmt(total / s.icr)} وحدة` : 'احفظ ICR في الإعدادات';
+        </div>
+      `).join('');
     }
 
-    function removeBasketItem(i) {
-      basketItems.splice(i, 1);
-      renderBasket();
+    function filterFoods() {
+      renderFoodLibrary();
     }
 
-    function clearBasket() {
-      basketItems = [];
-      renderBasket();
+    function addFoodToMeal(index, fromFiltered = false) {
+      let selected;
+      if (fromFiltered) {
+        const search = (document.getElementById('foodSearch').value || '').trim().toLowerCase();
+        const category = document.getElementById('foodCategoryFilter').value;
+        const filtered = foodLibraryData.filter(item => {
+          const matchesSearch = item.name.toLowerCase().includes(search) || item.qty.toLowerCase().includes(search);
+          const matchesCategory = category === 'all' || item.category === category;
+          return matchesSearch && matchesCategory;
+        });
+        selected = filtered[index];
+      } else {
+        selected = foodLibraryData[index];
+      }
+
+      if (!selected) return;
+
+      appState.currentFoodBasket.push({
+        name: selected.name,
+        qty: selected.qty,
+        carbs: selected.carbs
+      });
+
+      calculateMealBasketSummary();
+      saveRuntimeState();
+      showToast(`تمت إضافة "${selected.name}" إلى السلة.`, 'success');
     }
 
-    function sendBasketToMeal() {
-      const total = basketItems.reduce((s, i) => s + i.carbs, 0);
-      document.getElementById('mealCarbs').value = total;
-      const s = getSavedSettings();
-      if (s && s.icr > 0) document.getElementById('mealICR').value = s.icr;
-      calculateMealDose();
-      document.getElementById('mealdose').scrollIntoView({ behavior: 'smooth' });
+    function removeFoodFromMeal(index) {
+      appState.currentFoodBasket.splice(index, 1);
+      calculateMealBasketSummary();
+      saveRuntimeState();
     }
 
-    /* ============================================================
-       CUSTOM MEAL
-    ============================================================ */
+    function clearFoodBasket() {
+      appState.currentFoodBasket = [];
+      calculateMealBasketSummary();
+      saveRuntimeState();
+      showToast('تم مسح سلة الوجبة.', 'warning');
+    }
+
+    function calculateMealBasketSummary() {
+      const itemsCount = appState.currentFoodBasket.length;
+      const totalCarbs = appState.currentFoodBasket.reduce((sum, item) => sum + Number(item.carbs || 0), 0);
+      const settings = getSettings();
+      const estimatedUnits = settings.carbRatio > 0 ? totalCarbs / settings.carbRatio : 0;
+
+      document.getElementById('basketItemsCount').textContent = itemsCount;
+      document.getElementById('basketTotalCarbs').textContent = formatNumber(totalCarbs);
+      document.getElementById('basketEstimatedUnits').textContent = formatNumber(estimatedUnits);
+
+      const list = document.getElementById('foodBasketList');
+      if (!itemsCount) {
+        list.innerHTML = 'لا توجد عناصر مضافة بعد.';
+      } else {
+        list.innerHTML = appState.currentFoodBasket.map((item, idx) => `
+          <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+            <div>
+              <div class="fw-semibold">${item.name}</div>
+              <div class="small-muted">${item.qty} — ${formatNumber(item.carbs)} غ</div>
+            </div>
+            <button class="btn btn-sm btn-outline-danger" onclick="removeFoodFromMeal(${idx})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function sendBasketToMealDose() {
+      const totalCarbs = appState.currentFoodBasket.reduce((sum, item) => sum + Number(item.carbs || 0), 0);
+
+      if (!totalCarbs) {
+        showToast('لا توجد عناصر في السلة لنقلها.', 'warning');
+        return;
+      }
+
+      document.getElementById('mealCarbs').value = formatNumber(totalCarbs);
+      appState.mealCarbs = totalCarbs;
+
+      const tabTrigger = document.querySelector('[data-bs-target="#tab-meal-dose"]');
+      bootstrap.Tab.getOrCreateInstance(tabTrigger).show();
+
+      updateKpis();
+      showToast('تم نقل إجمالي الكربوهيدرات إلى تبويب جرعة الوجبة.', 'success');
+    }
+
     function addCustomMealItem() {
-      const name  = document.getElementById('customItemName').value.trim();
-      const qty   = document.getElementById('customItemQty').value.trim();
-      const carbs = parseFloat(document.getElementById('customItemCarbs').value);
+      const name = document.getElementById('customItemName').value.trim();
+      const qty = document.getElementById('customItemQty').value.trim();
+      const carbs = parseNum(document.getElementById('customItemCarbs').value);
 
-      if (!name)              { showToast('الرجاء إدخال اسم العنصر');             return; }
-      if (isNaN(carbs) || carbs < 0) { showToast('الرجاء إدخال كربوهيدرات صحيحة'); return; }
+      if (!name || !qty || carbs === null) {
+        showToast('أدخل اسم العنصر والكمية والكربوهيدرات.', 'danger');
+        return;
+      }
 
-      customMealItems.push({ name, qty: qty || '—', carbs });
-      document.getElementById('customItemName').value  = '';
-      document.getElementById('customItemQty').value   = '';
-      document.getElementById('customItemCarbs').value = '';
+      if (carbs < 0) {
+        showToast('الكربوهيدرات يجب أن تكون قيمة صحيحة.', 'danger');
+        return;
+      }
+
+      appState.currentCustomMeal.push({ name, qty, carbs });
       renderMealTable();
+
+      document.getElementById('customItemName').value = '';
+      document.getElementById('customItemQty').value = '';
+      document.getElementById('customItemCarbs').value = '';
+
+      showToast('تمت إضافة العنصر إلى الوجبة المخصصة.', 'success');
     }
 
     function renderMealTable() {
-      const wrapper = document.getElementById('customMealTableWrapper');
-      if (!customMealItems.length) { wrapper.style.display = 'none'; return; }
-      wrapper.style.display = 'block';
-
-      document.getElementById('customMealBody').innerHTML = customMealItems.map((item, i) => `
-        <tr>
-          <td>${item.name}</td>
-          <td>${item.qty}</td>
-          <td><span class="badge-carbs">${item.carbs}غ</span></td>
-          <td>
-            <button class="btn btn-outline-danger btn-sm" style="padding:2px 8px;" onclick="removeCustomItem(${i})">
-              <i class="fas fa-trash"></i>
-            </button>
-          </td>
-        </tr>`).join('');
-
-      updateCustomMealTotals();
-    }
-
-    function updateCustomMealTotals() {
-      const total = customMealItems.reduce((s, i) => s + i.carbs, 0);
-      document.getElementById('customTotalCarbs').textContent = total;
-      const s = getSavedSettings();
-      if (s && s.icr > 0) {
-        document.getElementById('customICRDisplay').textContent = s.icr;
-        document.getElementById('customTotalUnits').textContent = fmt(total / s.icr);
+      const tbody = document.getElementById('customMealTableBody');
+      if (!appState.currentCustomMeal.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center small-muted py-4">لا توجد عناصر حالياً.</td></tr>`;
       } else {
-        document.getElementById('customICRDisplay').textContent = '—';
-        document.getElementById('customTotalUnits').textContent = 'احفظ ICR';
+        tbody.innerHTML = appState.currentCustomMeal.map((item, index) => `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.qty}</td>
+            <td>${formatNumber(item.carbs)} غ</td>
+            <td>
+              <button class="btn btn-sm btn-outline-danger" onclick="removeCustomMealItem(${index})">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
       }
+
+      const totalCarbs = appState.currentCustomMeal.reduce((sum, item) => sum + Number(item.carbs || 0), 0);
+      const carbRatio = getSettings().carbRatio || 0;
+      const estimatedUnits = carbRatio > 0 ? totalCarbs / carbRatio : 0;
+
+      document.getElementById('customMealTotalCarbs').textContent = formatNumber(totalCarbs);
+      document.getElementById('customMealEstimatedUnits').textContent = formatNumber(estimatedUnits);
     }
 
-    function removeCustomItem(i) {
-      customMealItems.splice(i, 1);
+    function removeCustomMealItem(index) {
+      appState.currentCustomMeal.splice(index, 1);
       renderMealTable();
     }
 
-    function clearCustomMeal() {
-      customMealItems = [];
-      renderMealTable();
-    }
-
-    /* ============================================================
-       SAVED MEALS
-    ============================================================ */
     function saveMeal() {
-      const name = document.getElementById('mealSaveName').value.trim();
-      if (!name)                   { showToast('الرجاء إدخال اسم الوجبة');       return; }
-      if (!customMealItems.length) { showToast('أضف عناصر للوجبة أولاً'); return; }
+      const mealName = document.getElementById('mealNameInput').value.trim();
 
-      const total  = customMealItems.reduce((s, i) => s + i.carbs, 0);
-      const s      = getSavedSettings();
-      const units  = (s && s.icr > 0) ? fmt(total / s.icr) : '—';
-      const meals  = getStoredMeals();
+      if (!mealName) {
+        showToast('اكتب اسم الوجبة أولاً.', 'danger');
+        return;
+      }
 
-      meals.push({ id: Date.now(), name, items: [...customMealItems], totalCarbs: total, units });
-      localStorage.setItem('t1d_saved_meals', JSON.stringify(meals));
+      if (!appState.currentCustomMeal.length) {
+        showToast('أضف عناصر للوجبة قبل الحفظ.', 'warning');
+        return;
+      }
 
-      document.getElementById('mealSaveName').value = '';
-      showToast(`تم حفظ وجبة "${name}" ✓`);
+      const savedMeals = JSON.parse(localStorage.getItem(STORAGE_KEYS.savedMeals) || '[]');
+      const totalCarbs = appState.currentCustomMeal.reduce((sum, item) => sum + Number(item.carbs || 0), 0);
+      const carbRatio = getSettings().carbRatio || 1;
+      const estimatedUnits = totalCarbs / carbRatio;
+
+      savedMeals.unshift({
+        id: Date.now(),
+        name: mealName,
+        items: [...appState.currentCustomMeal],
+        totalCarbs,
+        estimatedUnits
+      });
+
+      localStorage.setItem(STORAGE_KEYS.savedMeals, JSON.stringify(savedMeals));
       loadSavedMeals();
+
+      const modalEl = document.getElementById('saveMealModal');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+
+      document.getElementById('mealNameInput').value = '';
+      showToast('تم حفظ الوجبة بنجاح.', 'success');
     }
 
     function loadSavedMeals() {
-      const meals   = getStoredMeals();
-      const section = document.getElementById('savedMealsSection');
-      if (!meals.length) { section.style.display = 'none'; return; }
-      section.style.display = 'block';
+      const wrapper = document.getElementById('savedMealsList');
+      const savedMeals = JSON.parse(localStorage.getItem(STORAGE_KEYS.savedMeals) || '[]');
 
-      document.getElementById('savedMealsList').innerHTML = meals.map(m => `
-        <div class="saved-meal-card">
-          <div>
-            <div class="fw-bold">${m.name}</div>
-            <div style="font-size:.78rem;color:var(--text-muted);">${m.totalCarbs} غرام كارب — ${m.units} وحدة</div>
+      if (!savedMeals.length) {
+        wrapper.innerHTML = `
+          <div class="col-12">
+            <div class="small-muted">لا توجد وجبات محفوظة حتى الآن.</div>
           </div>
-          <div class="d-flex gap-2">
-            <button class="btn btn-outline-primary btn-sm" onclick="loadMealItems(${m.id})"><i class="fas fa-upload"></i> تحميل</button>
-            <button class="btn btn-outline-danger btn-sm" onclick="deleteSavedMeal(${m.id})"><i class="fas fa-trash"></i></button>
+        `;
+        return;
+      }
+
+      wrapper.innerHTML = savedMeals.map(meal => `
+        <div class="col-12">
+          <div class="food-card p-3">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <div>
+                <h4 class="h6 fw-bold mb-1">${meal.name}</h4>
+                <div class="small-muted">${meal.items.length} عنصر</div>
+              </div>
+              <span class="badge badge-soft rounded-pill">${formatNumber(meal.totalCarbs)} غ</span>
+            </div>
+            <div class="small-muted mb-3">الوحدات التقريبية: ${formatNumber(meal.estimatedUnits)} وحدة</div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-primary btn-sm" onclick="loadMealIntoCurrent(${meal.id})">
+                <i class="fa-solid fa-upload me-1"></i> تحميل
+              </button>
+              <button class="btn btn-outline-danger btn-sm" onclick="deleteSavedMeal(${meal.id})">
+                <i class="fa-solid fa-trash me-1"></i> حذف
+              </button>
+            </div>
           </div>
-        </div>`).join('');
+        </div>
+      `).join('');
     }
 
-    function loadMealItems(id) {
-      const meal = getStoredMeals().find(m => m.id === id);
-      if (!meal) return;
-      customMealItems = [...meal.items];
+    function loadMealIntoCurrent(mealId) {
+      const savedMeals = JSON.parse(localStorage.getItem(STORAGE_KEYS.savedMeals) || '[]');
+      const selected = savedMeals.find(meal => meal.id === mealId);
+      if (!selected) return;
+
+      appState.currentCustomMeal = [...selected.items];
       renderMealTable();
-      showToast(`تم تحميل: ${meal.name}`);
+      showToast(`تم تحميل وجبة "${selected.name}".`, 'success');
     }
 
-    function deleteSavedMeal(id) {
-      if (!confirm('هل تريد حذف هذه الوجبة؟')) return;
-      localStorage.setItem('t1d_saved_meals', JSON.stringify(getStoredMeals().filter(m => m.id !== id)));
+    function deleteSavedMeal(mealId) {
+      const savedMeals = JSON.parse(localStorage.getItem(STORAGE_KEYS.savedMeals) || '[]');
+      const updated = savedMeals.filter(meal => meal.id !== mealId);
+      localStorage.setItem(STORAGE_KEYS.savedMeals, JSON.stringify(updated));
       loadSavedMeals();
+      showToast('تم حذف الوجبة المحفوظة.', 'warning');
     }
 
-    function getStoredMeals() {
-      try { return JSON.parse(localStorage.getItem('t1d_saved_meals') || '[]'); }
-      catch (e) { return []; }
+    function updateKpis() {
+      const settings = getSettings();
+      document.getElementById('kpiCurrentBg').textContent = appState.lastCurrentBg !== null ? formatNumber(appState.lastCurrentBg) : '--';
+      document.getElementById('kpiTargetBg').textContent = formatNumber(settings.targetBg);
+      document.getElementById('kpiMealCarbs').textContent = appState.mealCarbs ? formatNumber(appState.mealCarbs) : '--';
+      document.getElementById('kpiCorrectionDose').textContent = appState.lastCorrectionDose ? formatNumber(appState.lastCorrectionDose) : '--';
+      document.getElementById('kpiMealDose').textContent = appState.mealDose ? formatNumber(appState.mealDose) : '--';
+      document.getElementById('kpiFinalDose').textContent = appState.finalMealDose ? formatNumber(appState.finalMealDose) : '--';
+      updateUnitLabels(settings.unit || 'mg/dL');
+      updateSettingsSummary(settings);
     }
 
-    /* ============================================================
-       KPIs
-    ============================================================ */
-    function updateKPIs() {
-      const bg     = parseFloat(document.getElementById('currentBG').value)    || null;
-      const target = parseFloat(document.getElementById('corrTargetBG').value) ||
-                     parseFloat(document.getElementById('targetBG').value)      || null;
-      const s      = getSavedSettings();
-      const unit   = (s && s.unit === 'mmoll') ? 'mmol/L' : 'mg/dL';
-
-      if (bg)     document.getElementById('kpi-bg').textContent     = bg;
-      if (target) document.getElementById('kpi-target').textContent = target;
-      document.getElementById('kpi-bg-unit').textContent     = unit;
-      document.getElementById('kpi-target-unit').textContent = unit;
-    }
-
-    /* ============================================================
-       THEME
-    ============================================================ */
     function toggleTheme() {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      localStorage.setItem('theme', next);
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+      document.querySelector('#themeToggle i').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
     }
 
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      document.getElementById('themeIcon').className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    function loadTheme() {
+      const theme = localStorage.getItem(STORAGE_KEYS.theme);
+      if (theme === 'dark') {
+        document.body.classList.add('dark-mode');
+        document.querySelector('#themeToggle i').className = 'fa-solid fa-sun';
+      }
     }
 
-    /* ============================================================
-       HELPERS
-    ============================================================ */
-    function fmt(n) {
-      if (n === undefined || n === null || isNaN(n)) return '—';
-      return parseFloat(n.toFixed(2)).toString();
+    // Initializers
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+    document.querySelectorAll('.calc-trigger').forEach(el => {
+      el.addEventListener('input', () => {
+        const current = parseNum(document.getElementById('currentBg').value);
+        const target = parseNum(document.getElementById('targetBgCalc').value);
+        const isf = parseNum(document.getElementById('correctionFactorCalc').value);
+        if (current !== null && target !== null && isf !== null) calculateCorrectionDose();
+      });
+    });
+
+    document.querySelectorAll('.meal-trigger').forEach(el => {
+      el.addEventListener('input', () => {
+        const carbs = parseNum(document.getElementById('mealCarbs').value);
+        const ratio = parseNum(document.getElementById('mealCarbRatio').value);
+        if (carbs !== null && ratio !== null) calculateMealDose();
+      });
+    });
+
+    document.getElementById('includeCorrectionSwitch').addEventListener('change', () => {
+      const carbs = parseNum(document.getElementById('mealCarbs').value);
+      const ratio = parseNum(document.getElementById('mealCarbRatio').value);
+      if (carbs !== null && ratio !== null) calculateMealDose();
+    });
+
+    document.getElementById('unitSetting').addEventListener('change', (e) => {
+      updateUnitLabels(e.target.value);
+    });
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTopBtn');
+      btn.style.display = window.scrollY > 300 ? 'inline-flex' : 'none';
+    });
+
+    // Boot
+    loadTheme();
+    loadSettings();
+    loadRuntimeState();
+    renderFoodLibrary();
+    calculateMealBasketSummary();
+    renderMealTable();
+    loadSavedMeals();
+    updateKpis();
+
+    if (appState.mealCarbs) {
+      document.getElementById('mealCarbs').value = formatNumber(appState.mealCarbs);
     }
 
-    function setTxt(id, val) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
+    if (appState.lastCurrentBg !== null) {
+      document.getElementById('currentBg').value = formatNumber(appState.lastCurrentBg);
+      document.getElementById('corCurrentBg').textContent = formatNumber(appState.lastCurrentBg);
     }
 
-    function showMsg(id, msg, type) {
-      const el = document.getElementById(id);
-      const tc = { success:'custom-alert-success', danger:'custom-alert-danger', warning:'custom-alert-warning', info:'custom-alert-info' };
-      el.style.display = 'block';
-      el.innerHTML = `<div class="custom-alert ${tc[type]} animate-in"><span class="alert-icon"><i class="fas fa-info-circle"></i></span><div>${msg}</div></div>`;
-      setTimeout(() => { el.style.display = 'none'; }, 4500);
-    }
-
-    function showError(el, msg) {
-      el.style.display = 'block';
-      el.innerHTML = `<div class="custom-alert custom-alert-danger animate-in"><span class="alert-icon"><i class="fas fa-exclamation-circle"></i></span><div>${msg}</div></div>`;
-    }
-
-    function copyResult(text) {
-      navigator.clipboard.writeText(text).then(() => showToast('تم النسخ ✓')).catch(() => showToast('تعذّر النسخ'));
-    }
-
-    function showToast(msg) {
-      const old = document.querySelector('.toast-msg');
-      if (old) old.remove();
-      const t = document.createElement('div');
-      t.className = 'toast-msg';
-      t.textContent = msg;
-      document.body.appendChild(t);
-      setTimeout(() => t.remove(), 3200);
-    }
-
-    function updateBasketUnits() {
-      if (basketItems.length) renderBasket();
+    if (appState.lastCorrectionDose) {
+      document.getElementById('corFinalDose').textContent = formatNumber(appState.lastCorrectionDose);
+      document.getElementById('mealKpiCorrection').textContent = formatNumber(appState.lastCorrectionDose);
     }
   </script>
-
 </body>
 </html>
